@@ -1108,25 +1108,28 @@
         lines.push("Freies Schreiben:");
         lines.push(payload.freeWriting || "(leer)");
         lines.push("");
-        lines.push("Audio aufgenommen: " + (payload.hasRecordedAudio ? "Ja" : "Nein"));
-        fetch(FORM_SUBMIT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-                _subject: "Neue A1-Test-Antwort: " + payload.name + " (" + payload.dropdownScore + "/" + payload.totalDropdown + ")",
-                _template: "table",
-                Name: payload.name,
-                "E-Mail": payload.email,
-                "Multiple-Choice-Ergebnis": payload.dropdownScore + " von " + payload.totalDropdown + " (" + payload.percentage + " %)",
-                Antworten: lines.join("\n")
-            })
-        }).catch(() => {});
+        lines.push("Audio aufgenommen: " + (payload.hasRecordedAudio ? "Ja (siehe Anhang)" : "Nein"));
+        const form = new FormData();
+        form.append("_subject", "Neue A1-Test-Antwort: " + payload.name + " (" + payload.dropdownScore + "/" + payload.totalDropdown + ")");
+        form.append("_template", "table");
+        form.append("Name", payload.name);
+        form.append("email", payload.email);
+        form.append("Multiple-Choice-Ergebnis", payload.dropdownScore + " von " + payload.totalDropdown + " (" + payload.percentage + " %)");
+        form.append("Antworten", lines.join("\n"));
+        form.append("_autoresponse", "Vielen Dank für deine Teilnahme am A1 Abschluss-Test! Wir haben deine Antworten erhalten. Die offenen Aufgaben werden jetzt ausgewertet. Du bekommst dein Ergebnis bald. Viel Erfolg! – German Capsules, Herr Ahmed Nady");
+        if (recordedBlob) {
+            const ext = (recordedBlob.type && recordedBlob.type.indexOf("mp4") !== -1) ? "mp4" : "webm";
+            const safeName = payload.name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
+            form.append("Audioaufnahme", recordedBlob, "aufnahme-" + safeName + "." + ext);
+        }
+        fetch(FORM_SUBMIT_URL, { method: "POST", body: form }).catch(() => {});
     }
 
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
     let hasRecordedAudio = false;
+    let recordedBlob = null;
 
     function startExam() {
         const nameInput = document.getElementById("studentName");
@@ -1175,6 +1178,7 @@
                 mediaRecorder.onstop = () => {
                     const mimeType = mediaRecorder.mimeType || "audio/webm";
                     const blob = new Blob(audioChunks, { type: mimeType });
+                    recordedBlob = blob;
                     const url = URL.createObjectURL(blob);
                     player.src = url;
                     player.style.display = "block";
