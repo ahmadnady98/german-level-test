@@ -24,6 +24,7 @@
 
 const TEACHER_EMAIL = "ahmadnady638@gmail.com";
 const AUDIO_FOLDER_NAME = "A1-Test-Aufnahmen";
+const SHEET_ID = "1_r2OpC6OrjIwQ34z-8LPj1vj4oTrFacur_RvqXrIHMg"; // "Antworten vom A1 Abschluss-Test"
 
 function doPost(e) {
   try {
@@ -74,6 +75,38 @@ function doPost(e) {
     lines.push(data.freeWriting || "(leer)");
     lines.push("");
     lines.push("Audio aufgenommen: " + (data.hasRecordedAudio ? "Ja" : "Nein"));
+
+    // --- 1b. Antwort in der Tabelle loggen (optional, schlägt nie fehl) ---
+    try {
+      const ss = SpreadsheetApp.openById(SHEET_ID);
+      const sheet = ss.getSheets()[0];
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow([
+          "Zeit",
+          "Name",
+          "E-Mail",
+          "Multiple-Choice (richtig)",
+          "Multiple-Choice (gesamt)",
+          "Prozent",
+          "Audio-Link",
+          "Freies Schreiben",
+          "Audio aufgenommen",
+        ]);
+      }
+      sheet.appendRow([
+        new Date(),
+        data.name || "",
+        data.email || "",
+        data.dropdownScore,
+        data.totalDropdown,
+        data.percentage,
+        audioLink,
+        data.freeWriting || "",
+        data.hasRecordedAudio ? "Ja" : "Nein",
+      ]);
+    } catch (sheetErr) {
+      // Sheet-Logging ist optional; E-Mails gehen trotzdem raus.
+    }
 
     MailApp.sendEmail({
       to: TEACHER_EMAIL,
