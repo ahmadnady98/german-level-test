@@ -297,6 +297,28 @@
             color: #475569;
         }
 
+        /* --- MCQ-Korrektur: nur Multiple-Choice --- */
+        .checkbox-option.mcq-correct { border-color: #16a34a; background: #f0fdf4; }
+        .checkbox-option.mcq-wrong { border-color: #dc2626; background: #fef2f2; }
+        .checkbox-option.mcq-missed { border-color: #16a34a; border-style: dashed; background: #f0fdf4; }
+        .mcq-mark { font-weight: 800; margin-left: auto; white-space: nowrap; }
+        .mcq-correct .mcq-mark { color: #16a34a; }
+        .mcq-wrong .mcq-mark { color: #dc2626; }
+        .mcq-missed .mcq-mark { color: #16a34a; font-size: 13px; }
+        select.mcq-correct { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); background-color: #f0fdf4; }
+        select.mcq-wrong { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); background-color: #fef2f2; }
+        .mcq-hint { font-size: 13.5px; font-weight: 700; }
+        .mcq-hint.correct { color: #16a34a; }
+        .mcq-hint.wrong { color: #dc2626; }
+        .results-panel { background: rgba(255, 255, 255, 0.95); border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-top: 16px; text-align: left; }
+        .results-panel h3 { margin: 0 0 6px 0; }
+        .results-score { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+        .result-item { border-top: 1px solid #e2e8f0; padding: 10px 2px; font-size: 14.5px; line-height: 1.6; }
+        .result-item .r-badge { font-weight: 800; }
+        .result-item .r-badge.ok { color: #16a34a; }
+        .result-item .r-badge.no { color: #dc2626; }
+        .results-note { font-size: 13.5px; color: #475569; margin-top: 12px; }
+        .results-panel .btn { margin-top: 14px; }
         .thank-you-box {
             text-align: center;
             padding: 30px 15px;
@@ -892,10 +914,11 @@
             <div class="teacher-info">Herr Ahmed Nady | 📱 WhatsApp: 01003248685</div>
         </div>
 
-        <button type="button" class="btn" onclick="submitExam()">Test absenden</button>
+        <button type="button" class="btn" id="submitBtn" onclick="submitExam()">Test absenden</button>
+        <button type="button" class="btn" id="backToResultBtn" style="display: none;" onclick="showResult()">Zurück zum Ergebnis</button>
     </div>
 
-    <!-- الصفحة الثالثة: رسالة إنهاء فقط بدون إظهار النتيجة أو المستوى للطالب -->
+    <!-- الصفحة الثالثة: شكر + نتيجة الاختياري فقط (بلأجزاء المفتوحة يصححها المعلم) -->
     <div id="step-done" class="step">
         <div class="brand-header">
             <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
@@ -905,11 +928,200 @@
             <h3>Vielen Dank für Ihre Teilnahme!</h3>
             <p>Ihre Antworten wurden erfolgreich übermittelt und werden ausgewertet.</p>
         </div>
+        <div id="mcqResults" class="results-panel" style="display: none;">
+            <h3>Deine Ergebnisse – Multiple-Choice</h3>
+            <p id="mcqScoreLine" class="results-score"></p>
+            <div id="mcqResultsList"></div>
+            <p class="results-note">Die offenen Aufgaben (Grammatik, Lesen, freies Schreiben und Sprechen) werden von Herrn Ahmed Nady persönlich ausgewertet.</p>
+            <button type="button" class="btn" id="viewAnswersBtn" onclick="showExamWithMarks()">Antworten im Test ansehen</button>
+        </div>
     </div>
 </div>
 
 <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx81GhkQw8p10GbQgk88CO7iZP-7VyJKReeIXGyikhT8kazYUBDM1F9ltbJ0wIs0l7o/exec";
+
+    // E-Mail-Versand der Ergebnisse an den Lehrer (FormSubmit; einmalige Aktivierung per Bestätigungs-E-Mail nötig)
+    const FORM_SUBMIT_URL = "https://formsubmit.co/ajax/ahmadnady638@gmail.com";
+
+    const MCQ_LABELS = {
+        h1_q1: "Hören – Beim Arzt, Frage 1 (Herr Zimmermann hat ...)",
+        h1_q2: "Hören – Beim Arzt, Frage 2 (Der Arzt sagt, das ist ...)",
+        h1_q3: "Hören – Beim Arzt, Frage 3 (Herr Zimmermann soll ...)",
+        h2_q1: "Hören – Freizeittrends, Satz 1 (1. Lücke)",
+        h2_q2: "Hören – Freizeittrends, Satz 1 (2. Lücke)",
+        h2_q3: "Hören – Freizeittrends, Satz 2",
+        h2_q4: "Hören – Freizeittrends, Satz 3",
+        h2_q5: "Hören – Freizeittrends, Satz 4 (1. Lücke)",
+        h2_q6: "Hören – Freizeittrends, Satz 4 (2. Lücke)",
+        h2_q7: "Hören – Freizeittrends, Satz 5",
+        h2_q8: "Hören – Freizeittrends, Satz 6",
+        h2_q9: "Hören – Freizeittrends, Satz 7",
+        h2_q10: "Hören – Freizeittrends, Satz 8",
+        s_q1: "Schreiben – E-Mail, Anrede",
+        s_q2: "Schreiben – E-Mail, Lücke 1",
+        s_q3: "Schreiben – E-Mail, Lücke 2",
+        s_q4: "Schreiben – E-Mail, Lücke 3",
+        s_q5: "Schreiben – E-Mail, Lücke 4",
+        s_q6: "Schreiben – E-Mail, Lücke 5",
+        s_q7: "Schreiben – E-Mail, Grußformel"
+    };
+
+    function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function buildMcqResults(h1Q1Selected, h1Q2Selected, h1Q3Selected, h1Q1Expected, h1Q2Expected, h1Q3Expected, dropdownAnswers, responses) {
+        const results = [];
+        const h1Groups = [
+            { id: "h1_q1", selected: h1Q1Selected, expected: h1Q1Expected },
+            { id: "h1_q2", selected: h1Q2Selected, expected: h1Q2Expected },
+            { id: "h1_q3", selected: h1Q3Selected, expected: h1Q3Expected }
+        ];
+        h1Groups.forEach((g) => {
+            results.push({
+                id: g.id,
+                label: MCQ_LABELS[g.id],
+                selected: g.selected.length ? g.selected.join(", ") : "keine Antwort",
+                correct: g.expected.join(", "),
+                ok: isExactSetMatch(g.selected, g.expected)
+            });
+        });
+        for (const key in dropdownAnswers) {
+            const val = responses[key] || "";
+            results.push({
+                id: key,
+                label: MCQ_LABELS[key] || key,
+                selected: val || "keine Antwort",
+                correct: dropdownAnswers[key],
+                ok: val === dropdownAnswers[key]
+            });
+        }
+        return results;
+    }
+
+    function markMcqAnswers(h1Q1Expected, h1Q2Expected, h1Q3Expected, dropdownAnswers) {
+        const h1Groups = [
+            { name: "h1_q1", expected: h1Q1Expected },
+            { name: "h1_q2", expected: h1Q2Expected },
+            { name: "h1_q3", expected: h1Q3Expected }
+        ];
+        h1Groups.forEach((g) => {
+            document.querySelectorAll(`input[name="${g.name}"]`).forEach((input) => {
+                const label = input.closest("label.checkbox-option");
+                if (!label) return;
+                const mark = document.createElement("span");
+                mark.className = "mcq-mark";
+                if (input.checked && g.expected.includes(input.value)) {
+                    label.classList.add("mcq-correct");
+                    mark.textContent = "✓";
+                } else if (input.checked) {
+                    label.classList.add("mcq-wrong");
+                    mark.textContent = "✗";
+                } else if (g.expected.includes(input.value)) {
+                    label.classList.add("mcq-missed");
+                    mark.textContent = "✓ richtige Antwort";
+                }
+                if (mark.textContent) label.appendChild(mark);
+            });
+        });
+        for (const key in dropdownAnswers) {
+            const sel = document.getElementById(key);
+            if (!sel) continue;
+            const hint = document.createElement("span");
+            hint.className = "mcq-hint";
+            if (sel.value === dropdownAnswers[key]) {
+                sel.classList.add("mcq-correct");
+                hint.classList.add("correct");
+                hint.textContent = " ✓ Richtig";
+            } else {
+                sel.classList.add("mcq-wrong");
+                hint.classList.add("wrong");
+                hint.textContent = " ✗ Richtig: " + dropdownAnswers[key];
+            }
+            sel.insertAdjacentElement("afterend", hint);
+        }
+    }
+
+    function renderMcqResults(results, score, total) {
+        const panel = document.getElementById("mcqResults");
+        const scoreLine = document.getElementById("mcqScoreLine");
+        const list = document.getElementById("mcqResultsList");
+        if (!panel || !scoreLine || !list) return;
+        const pct = Math.round((score / total) * 100);
+        scoreLine.textContent = "Multiple-Choice: " + score + " von " + total + " richtig (" + pct + " %)";
+        list.innerHTML = results.map((r) => {
+            return '<div class="result-item">' +
+                '<span class="r-badge ' + (r.ok ? "ok" : "no") + '">' + (r.ok ? "✓ Richtig" : "✗ Falsch") + "</span> – " + escHtml(r.label) +
+                "<br>Deine Antwort: " + escHtml(r.selected) +
+                (r.ok ? "" : "<br>Richtige Antwort: " + escHtml(r.correct)) +
+                "</div>";
+        }).join("");
+        panel.style.display = "block";
+    }
+
+    function disableExamInputs() {
+        document.querySelectorAll("#step-exam input, #step-exam select, #step-exam textarea").forEach((el) => { el.disabled = true; });
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.style.display = "none";
+        const backBtn = document.getElementById("backToResultBtn");
+        if (backBtn) backBtn.style.display = "inline-block";
+    }
+
+    function showExamWithMarks() {
+        const examStep = document.getElementById("step-exam");
+        const doneStep = document.getElementById("step-done");
+        if (doneStep) { doneStep.classList.remove("active"); doneStep.style.display = "none"; }
+        if (examStep) { examStep.classList.add("active"); examStep.style.display = "block"; }
+        window.scrollTo(0, 0);
+    }
+
+    function showResult() {
+        const examStep = document.getElementById("step-exam");
+        const doneStep = document.getElementById("step-done");
+        if (examStep) { examStep.classList.remove("active"); examStep.style.display = "none"; }
+        if (doneStep) { doneStep.classList.add("active"); doneStep.style.display = "block"; }
+        window.scrollTo(0, 0);
+    }
+
+    function sendResultsEmail(payload, mcqResults) {
+        if (!FORM_SUBMIT_URL) return;
+        const lines = [];
+        lines.push("Neues A1-Abschluss-Test-Ergebnis");
+        lines.push("Name: " + payload.name);
+        lines.push("E-Mail: " + payload.email);
+        lines.push("Multiple-Choice: " + payload.dropdownScore + " von " + payload.totalDropdown + " richtig (" + payload.percentage + " %)");
+        lines.push("");
+        lines.push("Multiple-Choice im Detail:");
+        mcqResults.forEach((r) => {
+            lines.push((r.ok ? "[RICHTIG] " : "[FALSCH] ") + r.label);
+            lines.push("  Antwort: " + r.selected);
+            if (!r.ok) lines.push("  Richtig: " + r.correct);
+        });
+        lines.push("");
+        lines.push("Offene Antworten (Grammatik / Lesen / Schreiben):");
+        Object.keys(payload.responses).forEach((k) => {
+            const v = payload.responses[k];
+            lines.push("  " + k + ": " + (Array.isArray(v) ? v.join(", ") : v));
+        });
+        lines.push("");
+        lines.push("Freies Schreiben:");
+        lines.push(payload.freeWriting || "(leer)");
+        lines.push("");
+        lines.push("Audio aufgenommen: " + (payload.hasRecordedAudio ? "Ja" : "Nein"));
+        fetch(FORM_SUBMIT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                _subject: "Neue A1-Test-Antwort: " + payload.name + " (" + payload.dropdownScore + "/" + payload.totalDropdown + ")",
+                _template: "table",
+                Name: payload.name,
+                "E-Mail": payload.email,
+                "Multiple-Choice-Ergebnis": payload.dropdownScore + " von " + payload.totalDropdown + " (" + payload.percentage + " %)",
+                Antworten: lines.join("\n")
+            })
+        }).catch(() => {});
+    }
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -1085,6 +1297,12 @@
             freeWriting: freeWriting,
             hasRecordedAudio: hasRecordedAudio
         };
+
+        const mcqResults = buildMcqResults(h1Q1Selected, h1Q2Selected, h1Q3Selected, h1Q1Expected, h1Q2Expected, h1Q3Expected, dropdownAnswers, responses);
+        markMcqAnswers(h1Q1Expected, h1Q2Expected, h1Q3Expected, dropdownAnswers);
+        renderMcqResults(mcqResults, score, totalDropdown);
+        disableExamInputs();
+        sendResultsEmail(payload, mcqResults);
 
         if (APPS_SCRIPT_URL) {
             fetch(APPS_SCRIPT_URL, {
