@@ -1116,12 +1116,6 @@
         form.append("email", payload.email);
         form.append("Multiple-Choice-Ergebnis", payload.dropdownScore + " von " + payload.totalDropdown + " (" + payload.percentage + " %)");
         form.append("Antworten", lines.join("\n"));
-        form.append("_autoresponse", "Vielen Dank für deine Teilnahme am A1 Abschluss-Test! Wir haben deine Antworten erhalten. Die offenen Aufgaben werden jetzt ausgewertet. Du bekommst dein Ergebnis bald. Viel Erfolg! – German Capsules, Herr Ahmed Nady");
-        if (recordedBlob) {
-            const ext = (recordedBlob.type && recordedBlob.type.indexOf("mp4") !== -1) ? "mp4" : "webm";
-            const safeName = payload.name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
-            form.append("Audioaufnahme", recordedBlob, "aufnahme-" + safeName + "." + ext);
-        }
         fetch(FORM_SUBMIT_URL, { method: "POST", body: form }).catch(() => {});
     }
 
@@ -1308,13 +1302,31 @@
         disableExamInputs();
         sendResultsEmail(payload, mcqResults);
 
-        if (APPS_SCRIPT_URL) {
+        function postToAppsScript() {
             fetch(APPS_SCRIPT_URL, {
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             }).catch(() => {});
+        }
+        if (APPS_SCRIPT_URL) {
+            if (recordedBlob) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = reader.result || "";
+                    payload.audioBase64 = dataUrl.indexOf(",") !== -1 ? dataUrl.split(",")[1] : "";
+                    payload.audioMime = recordedBlob.type || "audio/webm";
+                    const ext = payload.audioMime.indexOf("mp4") !== -1 ? "mp4" : "webm";
+                    const safeName = payload.name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
+                    payload.audioFilename = "aufnahme-" + safeName + "." + ext;
+                    postToAppsScript();
+                };
+                reader.onerror = () => { postToAppsScript(); };
+                reader.readAsDataURL(recordedBlob);
+            } else {
+                postToAppsScript();
+            }
         }
 
         const examStep = document.getElementById("step-exam");
