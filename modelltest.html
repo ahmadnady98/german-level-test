@@ -643,7 +643,7 @@
 
         <!-- ================= SPRECHEN ================= -->
         <div class="main-badge">Sprechen</div>
-        <p class="main-intro">Sprechen Sie zu allen drei Teilen. Machen Sie <strong>eine</strong> Aufnahme für den ganzen Teil Sprechen. Sprechen Sie langsam und deutlich.</p>
+        <p class="main-intro">Sprechen Sie zu allen drei Teilen. Jeder Teil hat eine <strong>eigene Aufnahme</strong>: Drücken Sie unter jedem Teil auf „Aufnahme starten“, sprechen Sie, und drücken Sie dann auf „Aufnahme stoppen“. Sprechen Sie langsam und deutlich.</p>
 
         <div class="section-badge">Sprechen – Teil 1</div>
         <div class="question-card">
@@ -657,6 +657,9 @@
                 <li>Hobby</li>
             </ul>
             <p style="margin: 8px 0 0 0;">Buchstabieren Sie auch Ihren Vornamen.</p>
+            <button type="button" id="recordBtn1" class="btn btn-record" onclick="toggleRecording(1)">Aufnahme starten (Teil 1)</button>
+            <div id="recordStatus1" class="record-status">Keine Aufnahme für Teil 1 gestartet.</div>
+            <audio id="recordedAudio1" controls style="display: none; margin-top: 12px;"></audio>
         </div>
 
         <div class="section-badge">Sprechen – Teil 2</div>
@@ -667,6 +670,9 @@
                 <div class="topic-card"><span class="topic">Thema: Essen</span><br>Lieblingsessen?<br>Frühstück?<br>Restaurant?<br>Kochen?</div>
                 <div class="topic-card"><span class="topic">Thema: Freizeit</span><br>Hobby?<br>Sport?<br>Musik?<br>Wochenende?</div>
             </div>
+            <button type="button" id="recordBtn2" class="btn btn-record" onclick="toggleRecording(2)">Aufnahme starten (Teil 2)</button>
+            <div id="recordStatus2" class="record-status">Keine Aufnahme für Teil 2 gestartet.</div>
+            <audio id="recordedAudio2" controls style="display: none; margin-top: 12px;"></audio>
         </div>
 
         <div class="section-badge">Sprechen – Teil 3</div>
@@ -678,9 +684,9 @@
                 <li>Ihr Partner / Ihre Partnerin bittet Sie: „Kannst du mir bitte helfen?“ → Reagieren Sie.</li>
             </ul>
 
-            <button type="button" id="recordBtn" class="btn btn-record" onclick="toggleRecording()">Aufnahme starten</button>
-            <div id="recordStatus" class="record-status">Keine Aufnahme gestartet.</div>
-            <audio id="recordedAudio" controls style="display: none; margin-top: 12px;"></audio>
+            <button type="button" id="recordBtn3" class="btn btn-record" onclick="toggleRecording(3)">Aufnahme starten (Teil 3)</button>
+            <div id="recordStatus3" class="record-status">Keine Aufnahme für Teil 3 gestartet.</div>
+            <audio id="recordedAudio3" controls style="display: none; margin-top: 12px;"></audio>
         </div>
 
         <div class="exam-footer-note">
@@ -813,13 +819,32 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
     }
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let hasRecordedAudio = false;
-    let recordedBlob = null;
-    let recordTimer = null;
-    let recordStartTime = 0;
+    // Sprechen: Jeder der drei Teile hat eine eigene Aufnahme.
+    const SPRECHEN_TEILE = [
+        { name: "Teil 1 (Sich vorstellen)" },
+        { name: "Teil 2 (Informationen erfragen und geben)" },
+        { name: "Teil 3 (Bitten und Reaktionen)" }
+    ];
+    const sprechenState = SPRECHEN_TEILE.map(() => ({
+        mediaRecorder: null,
+        chunks: [],
+        blob: null,
+        seconds: 0,
+        timer: null,
+        startTime: 0,
+        stream: null
+    }));
+    let activeRecording = -1; // Index des Teils, der gerade aufnimmt (-1 = keiner)
+    let recordingStarting = false;
+
+    function formatDuration(totalSeconds) {
+        const s = Math.max(0, Math.round(totalSeconds));
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function hasAnyRecording() {
+        return sprechenState.some((state) => !!state.blob);
+    }
 
     function startExam() {
         const name = document.getElementById("studentName").value.trim();
@@ -839,53 +864,167 @@
         window.scrollTo(0, 0);
     }
 
-    async function toggleRecording() {
-        const btn = document.getElementById("recordBtn");
-        const status = document.getElementById("recordStatus");
-        const player = document.getElementById("recordedAudio");
+    async function toggleRecording(teil) {
+        const teilIndex = teil - 1;
+        const state = sprechenState[teilIndex];
+        const btn = document.getElementById("recordBtn" + teil);
+        const status = document.getElementById("recordStatus" + teil);
+        const player = document.getElementById("recordedAudio" + teil);
 
-        if (!isRecording) {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                audioChunks = [];
-                mediaRecorder = new MediaRecorder(stream);
-
-                mediaRecorder.ondataavailable = (event) => {
-                    if (event.data && event.data.size > 0) audioChunks.push(event.data);
-                };
-
-                mediaRecorder.onstop = () => {
-                    const mimeType = mediaRecorder.mimeType || "audio/webm";
-                    recordedBlob = new Blob(audioChunks, { type: mimeType });
-                    player.src = URL.createObjectURL(recordedBlob);
-                    player.style.display = "block";
-                    hasRecordedAudio = true;
-                    stream.getTracks().forEach((track) => track.stop());
-                    if (recordTimer) { clearInterval(recordTimer); recordTimer = null; }
-                    const seconds = Math.max(1, Math.round((Date.now() - recordStartTime) / 1000));
-                    status.textContent = "Aufnahme gespeichert (" + seconds + " Sekunden). Sie können sie anhören oder neu aufnehmen.";
-                };
-
-                mediaRecorder.start();
-                isRecording = true;
-                recordStartTime = Date.now();
-                btn.textContent = "Aufnahme stoppen";
-                btn.classList.add("recording");
-                status.textContent = "Aufnahme läuft... (0 Sekunden)";
-                recordTimer = setInterval(() => {
-                    const seconds = Math.floor((Date.now() - recordStartTime) / 1000);
-                    status.textContent = "Aufnahme läuft... (" + seconds + " Sekunden)";
-                }, 1000);
-            } catch (err) {
-                alert("Mikrofonzugriff nicht möglich. Bitte erlauben Sie den Zugriff im Browser.");
-            }
-        } else {
-            mediaRecorder.stop();
-            isRecording = false;
-            btn.textContent = "Neu aufnehmen";
+        if (activeRecording === teilIndex) {
+            // Diesen Teil stoppen; onstop speichert die Aufnahme.
+            state.mediaRecorder.stop();
+            btn.textContent = "Neu aufnehmen (Teil " + teil + ")";
             btn.classList.remove("recording");
             status.textContent = "Aufnahme wird gespeichert...";
+            return;
         }
+        if (recordingStarting) return;
+
+        // Nur ein Mikrofon gleichzeitig: laufende Aufnahme eines anderen Teils
+        // zuerst stoppen und warten, bis sie gespeichert ist.
+        if (activeRecording !== -1) {
+            const otherIndex = activeRecording;
+            const other = sprechenState[otherIndex];
+            const otherBtn = document.getElementById("recordBtn" + (otherIndex + 1));
+            otherBtn.textContent = "Neu aufnehmen (Teil " + (otherIndex + 1) + ")";
+            otherBtn.classList.remove("recording");
+            document.getElementById("recordStatus" + (otherIndex + 1)).textContent = "Aufnahme wird gespeichert...";
+            await new Promise((resolve) => {
+                const prevOnStop = other.mediaRecorder.onstop;
+                other.mediaRecorder.onstop = (event) => {
+                    if (prevOnStop) prevOnStop(event);
+                    resolve();
+                };
+                other.mediaRecorder.stop();
+            });
+        }
+
+        recordingStarting = true;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            state.stream = stream;
+            state.chunks = [];
+            const recorder = new MediaRecorder(stream);
+            state.mediaRecorder = recorder;
+
+            recorder.ondataavailable = (event) => {
+                if (event.data && event.data.size > 0) state.chunks.push(event.data);
+            };
+
+            recorder.onstop = () => {
+                const mimeType = recorder.mimeType || "audio/webm";
+                state.blob = new Blob(state.chunks, { type: mimeType });
+                player.src = URL.createObjectURL(state.blob);
+                player.style.display = "block";
+                stream.getTracks().forEach((track) => track.stop());
+                if (state.timer) { clearInterval(state.timer); state.timer = null; }
+                state.seconds = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+                status.textContent = "Aufnahme für Teil " + teil + " gespeichert (" + formatDuration(state.seconds) + "). Sie können sie anhören oder neu aufnehmen.";
+                if (activeRecording === teilIndex) activeRecording = -1;
+            };
+
+            recorder.start();
+            activeRecording = teilIndex;
+            state.startTime = Date.now();
+            btn.textContent = "Aufnahme stoppen (Teil " + teil + ")";
+            btn.classList.add("recording");
+            status.textContent = "Aufnahme für Teil " + teil + " läuft... (0:00)";
+            state.timer = setInterval(() => {
+                const seconds = Math.floor((Date.now() - state.startTime) / 1000);
+                status.textContent = "Aufnahme für Teil " + teil + " läuft... (" + formatDuration(seconds) + ")";
+            }, 1000);
+        } catch (err) {
+            alert("Mikrofonzugriff nicht möglich. Bitte erlauben Sie den Zugriff im Browser.");
+        } finally {
+            recordingStarting = false;
+        }
+    }
+
+    // Alle aufgenommenen Sprechen-Teile zu einer WAV-Datei zusammenführen
+    // (Mono, 16 kHz, ca. 0,7 Sekunden Stille zwischen den Teilen), damit das
+    // bestehende Apps Script weiterhin nur eine Audiodatei bekommt.
+    async function mergeSprechenRecordings() {
+        const recorded = sprechenState.filter((state) => state.blob);
+        if (recorded.length === 0) return null;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            const targetRate = 16000;
+            const silenceSamples = Math.round(0.7 * targetRate);
+            const parts = [];
+            for (const state of recorded) {
+                const arrayBuffer = await state.blob.arrayBuffer();
+                const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+                parts.push(resampleToMono16k(audioBuffer, targetRate));
+            }
+            if (ctx.close) ctx.close();
+            let totalLength = 0;
+            parts.forEach((part, i) => {
+                totalLength += part.length + (i > 0 ? silenceSamples : 0);
+            });
+            const merged = new Float32Array(totalLength);
+            let offset = 0;
+            parts.forEach((part, i) => {
+                if (i > 0) offset += silenceSamples;
+                merged.set(part, offset);
+                offset += part.length;
+            });
+            return encodeWavPcm16(merged, targetRate);
+        } catch (err) {
+            // Fallback: erste Aufnahme im Originalformat senden, damit kein Audio verloren geht.
+            return recorded[0].blob;
+        }
+    }
+
+    function resampleToMono16k(audioBuffer, targetRate) {
+        const channels = audioBuffer.numberOfChannels;
+        const sourceRate = audioBuffer.sampleRate;
+        const sourceLength = audioBuffer.length;
+        const targetLength = Math.max(1, Math.round(sourceLength * targetRate / sourceRate));
+        const channelData = [];
+        for (let c = 0; c < channels; c++) channelData.push(audioBuffer.getChannelData(c));
+        const out = new Float32Array(targetLength);
+        for (let i = 0; i < targetLength; i++) {
+            const pos = i * sourceRate / targetRate;
+            const idx = Math.floor(pos);
+            const frac = pos - idx;
+            let sample = 0;
+            for (let c = 0; c < channels; c++) {
+                const data = channelData[c];
+                const a = data[Math.min(idx, sourceLength - 1)];
+                const b = data[Math.min(idx + 1, sourceLength - 1)];
+                sample += a + (b - a) * frac;
+            }
+            out[i] = sample / channels;
+        }
+        return out;
+    }
+
+    function encodeWavPcm16(samples, sampleRate) {
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+        const writeString = (offset, text) => {
+            for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+        };
+        writeString(0, "RIFF");
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeString(8, "WAVE");
+        writeString(12, "fmt ");
+        view.setUint32(16, 16, true);             // fmt-Chunk-Größe
+        view.setUint16(20, 1, true);              // PCM
+        view.setUint16(22, 1, true);              // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true); // Byte-Rate
+        view.setUint16(32, 2, true);              // Block-Align
+        view.setUint16(34, 16, true);             // Bits pro Sample
+        writeString(36, "data");
+        view.setUint32(40, samples.length * 2, true);
+        for (let i = 0; i < samples.length; i++) {
+            const clamped = Math.max(-1, Math.min(1, samples[i]));
+            view.setInt16(44 + i * 2, Math.round(clamped * 32767), true);
+        }
+        return new Blob([buffer], { type: "audio/wav" });
     }
 
     function collectAnswers() {
@@ -915,9 +1054,9 @@
         const submitBtn = document.getElementById("submitBtn");
         const errorBox = document.getElementById("submitError");
 
-        if (isRecording) {
-            alert("Die Aufnahme läuft noch. Bitte stoppen Sie zuerst die Aufnahme und senden Sie den Test dann ab.");
-            document.getElementById("recordBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+        if (activeRecording !== -1) {
+            alert("Die Aufnahme für Teil " + (activeRecording + 1) + " läuft noch. Bitte stoppen Sie zuerst die Aufnahme und senden Sie den Test dann ab.");
+            document.getElementById("recordBtn" + (activeRecording + 1)).scrollIntoView({ behavior: "smooth", block: "center" });
             return;
         }
 
@@ -931,12 +1070,19 @@
         const answers = collectAnswers();
         const grading = gradeAnswers(answers);
 
-        if (grading.unanswered.length > 0) {
-            const proceed = confirm(
-                "Sie haben " + grading.unanswered.length + " von " + grading.total +
-                " automatisch ausgewerteten Aufgaben nicht beantwortet.\n\n" +
-                "Möchten Sie den Test trotzdem absenden?"
-            );
+        const missingSprechen = SPRECHEN_TEILE
+            .filter((teil, i) => !sprechenState[i].blob)
+            .map((teil) => "Sprechen " + teil.name);
+        if (grading.unanswered.length > 0 || missingSprechen.length > 0) {
+            let warning = "";
+            if (grading.unanswered.length > 0) {
+                warning += "Sie haben " + grading.unanswered.length + " von " + grading.total +
+                    " automatisch ausgewerteten Aufgaben nicht beantwortet.\n";
+            }
+            if (missingSprechen.length > 0) {
+                warning += "Keine Aufnahme bei: " + missingSprechen.join(", ") + ".\n";
+            }
+            const proceed = confirm(warning + "\nMöchten Sie den Test trotzdem absenden?");
             if (!proceed) return;
         }
 
@@ -944,7 +1090,12 @@
         Object.keys(ANSWER_KEY).forEach((id) => {
             responses[ANSWER_KEY[id].label] = answers[id] ? answers[id] : "keine Antwort";
         });
-        responses["Sprechen (Aufnahme)"] = hasRecordedAudio ? "Ja" : "Nein";
+        SPRECHEN_TEILE.forEach((teil, i) => {
+            const state = sprechenState[i];
+            responses["Sprechen " + teil.name] = state.blob
+                ? "Aufnahme ja (" + formatDuration(state.seconds) + ")"
+                : "keine Aufnahme";
+        });
 
         const payload = {
             name: name,
@@ -954,7 +1105,7 @@
             percentage: grading.percentage,
             responses: responses,
             freeWriting: document.getElementById("freeWriting").value.trim(),
-            hasRecordedAudio: hasRecordedAudio
+            hasRecordedAudio: hasAnyRecording()
         };
 
         submitBtn.disabled = true;
@@ -963,12 +1114,14 @@
         errorBox.textContent = "";
 
         try {
-            if (recordedBlob) {
-                payload.audioBase64 = await blobToBase64(recordedBlob);
-                payload.audioMime = recordedBlob.type || "audio/webm";
-                const ext = payload.audioMime.indexOf("mp4") !== -1 ? "mp4" : "webm";
+            const mergedAudio = await mergeSprechenRecordings();
+            if (mergedAudio) {
+                payload.audioBase64 = await blobToBase64(mergedAudio);
+                payload.audioMime = mergedAudio.type || "audio/wav";
+                const ext = payload.audioMime.indexOf("wav") !== -1 ? "wav"
+                    : (payload.audioMime.indexOf("mp4") !== -1 ? "mp4" : "webm");
                 const safeName = name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
-                payload.audioFilename = "aufnahme-modelltest-" + safeName + "." + ext;
+                payload.audioFilename = "sprechen-modelltest-" + safeName + "." + ext;
             }
 
             // text/plain vermeidet einen CORS-Preflight; das Apps Script liest den JSON-Text
