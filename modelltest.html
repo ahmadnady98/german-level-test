@@ -749,11 +749,11 @@
         l1_4: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 4 (Mariam arbeitet am Wochenende)", correct: "falsch" },
         l1_5: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 5 (Sonntag spazieren gehen)", correct: "richtig" },
         // Lesen Teil 2 – Anzeigen zuordnen (a–f)
-        l2_6: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 6 (Abends Deutsch lernen)", correct: "a" },
-        l2_7: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 7 (Fahrrad reparieren)", correct: "b" },
-        l2_8: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 8 (Zimmer in Berlin)", correct: "c" },
-        l2_9: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 9 (Sohn möchte Fußball spielen)", correct: "d" },
-        l2_10: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 10 (Gitarre lernen)", correct: "f" },
+        l2_6: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 6 (Abends Deutsch lernen)", correct: "a", correctText: "a (Sprachschule Aktiv)" },
+        l2_7: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 7 (Fahrrad reparieren)", correct: "b", correctText: "b (Fahrradladen Rad & Tat)" },
+        l2_8: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 8 (Zimmer in Berlin)", correct: "c", correctText: "c (Hotel Zentrum, Berlin)" },
+        l2_9: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 9 (Sohn möchte Fußball spielen)", correct: "d", correctText: "d (Sportverein Grün-Weiß)" },
+        l2_10: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 10 (Gitarre lernen)", correct: "f", correctText: "f (Musikschule Klang)" },
         // Lesen Teil 3 – Schilder (richtig/falsch)
         l3_11: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 11 (Bibliothek Samstag geöffnet)", correct: "falsch" },
         l3_12: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 12 (Zug Viertel nach zehn)", correct: "richtig" },
@@ -761,16 +761,16 @@
         l3_14: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 14 (Arzt ohne Anmeldung)", correct: "falsch" },
         l3_15: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 15 (Kinder allein schwimmen)", correct: "falsch" },
         // Schreiben Teil 1 – Formular (Omar Adel)
-        f_nachname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Nachname", accepted: ["adel"] },
-        f_vorname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Vorname", accepted: ["omar"] },
-        f_geburtsdatum: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsdatum", accepted: ["12.03.2001", "12.3.2001", "12. märz 2001", "12.märz 2001", "12. märz. 2001"] },
-        f_geburtsort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsort", accepted: ["kairo", "cairo"] },
-        f_strasse: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Straße und Hausnummer", accepted: ["nilstraße 15", "nilstrasse 15", "nilstr. 15", "nilstr 15"] },
-        f_plz_ort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: PLZ und Ort", accepted: ["11511 kairo", "11511, kairo", "11511 cairo"] },
-        f_telefon: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Telefon", accepted: ["01001234567"], digitsOnly: true },
-        f_email: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: E-Mail", accepted: ["omar.adel@example.com"] },
-        f_beruf: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Beruf", accepted: ["krankenpfleger"] },
-        f_kurs: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Kurs", accepted: ["deutschkurs a1", "deutsch a1", "deutschkurs", "a1"] }
+        f_nachname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Nachname", accepted: ["adel"], correctText: "Adel" },
+        f_vorname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Vorname", accepted: ["omar"], correctText: "Omar" },
+        f_geburtsdatum: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsdatum", accepted: ["12.03.2001", "12.3.2001", "12. märz 2001", "12.märz 2001", "12. märz. 2001"], correctText: "12.03.2001" },
+        f_geburtsort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsort", accepted: ["kairo", "cairo"], correctText: "Kairo" },
+        f_strasse: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Straße und Hausnummer", accepted: ["nilstraße 15", "nilstrasse 15", "nilstr. 15", "nilstr 15"], correctText: "Nilstraße 15" },
+        f_plz_ort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: PLZ und Ort", accepted: ["11511 kairo", "11511, kairo", "11511 cairo"], correctText: "11511 Kairo" },
+        f_telefon: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Telefon", accepted: ["01001234567"], digitsOnly: true, correctText: "0100 1234567" },
+        f_email: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: E-Mail", accepted: ["omar.adel@example.com"], correctText: "omar.adel@example.com" },
+        f_beruf: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Beruf", accepted: ["krankenpfleger"], correctText: "Krankenpfleger" },
+        f_kurs: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Kurs", accepted: ["deutschkurs a1", "deutsch a1", "deutschkurs", "a1"], correctText: "Deutschkurs A1" }
     };
 
     function normalizeText(value) {
@@ -1097,12 +1097,33 @@
                 : "keine Aufnahme";
         });
 
+        // Für die Lehrer-E-Mail: falsche Antworten markieren (werden rot
+        // dargestellt) und die richtige Lösung mitschicken.
+        const wrongKeys = [];
+        const correctAnswers = {};
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            const item = ANSWER_KEY[id];
+            if (!isCorrectAnswer(item, answers[id])) {
+                wrongKeys.push(item.label);
+                correctAnswers[item.label] = item.correctText || item.correct ||
+                    (item.accepted ? item.accepted[0] : "");
+            }
+        });
+        const sectionScores = {
+            hoeren: grading.parts["Hören"] ? grading.parts["Hören"].score + "/" + grading.parts["Hören"].total : "",
+            lesen: grading.parts["Lesen"] ? grading.parts["Lesen"].score + "/" + grading.parts["Lesen"].total : "",
+            formular: grading.parts["Schreiben (Formular)"] ? grading.parts["Schreiben (Formular)"].score + "/" + grading.parts["Schreiben (Formular)"].total : ""
+        };
+
         const payload = {
             name: name,
             email: email,
             dropdownScore: grading.score,
             totalDropdown: grading.total,
             percentage: grading.percentage,
+            sectionScores: sectionScores,
+            wrongKeys: wrongKeys,
+            correctAnswers: correctAnswers,
             responses: responses,
             freeWriting: document.getElementById("freeWriting").value.trim(),
             hasRecordedAudio: hasAnyRecording()
