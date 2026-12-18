@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelltest Start Deutsch 1 – German Capsules</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.93);
+            --box-bg: rgba(248, 250, 252, 0.96);
+            --border: #cbd5e1;
+            --text: #0f172a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 25px 15px;
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+            background-color: #f8fafc;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("logo.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: min(72vw, 680px) auto;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 34px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .top-contact-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .brand-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .brand-logo-banner {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 14px auto;
+            border-radius: 10px;
+        }
+        h1, h2, h3 { margin: 8px 0; color: var(--primary); text-align: center; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .form-group { margin-bottom: 18px; }
+        label.field-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.12);
+        }
+        textarea { min-height: 150px; resize: vertical; }
+        .main-badge {
+            display: block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 19px;
+            text-align: center;
+            margin: 34px 0 6px 0;
+        }
+        .main-intro { font-size: 14.5px; color: #334155; line-height: 1.65; margin: 8px 2px 4px 2px; }
+        .section-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 26px 0 14px 0;
+        }
+        .question-card {
+            background: var(--box-bg);
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .audio-card { border-left-color: #15803d; background: rgba(240, 253, 244, 0.96); }
+        .q-title { font-weight: 700; margin-bottom: 12px; font-size: 15.5px; line-height: 1.55; }
+        .q-text { font-weight: 600; margin: 16px 0 8px 0; font-size: 15px; line-height: 1.55; color: var(--primary); }
+        .q-text:first-of-type { margin-top: 4px; }
+        .options { display: grid; gap: 8px; }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .option:hover { border-color: var(--primary); }
+        .option input[type="radio"] { width: 17px; height: 17px; cursor: pointer; flex-shrink: 0; }
+        .option .letter { font-weight: 800; color: var(--primary); }
+        .reading-box {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+        .reading-box p { margin: 0 0 10px 0; }
+        .reading-box p:last-child { margin-bottom: 0; }
+        .ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .ad-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px;
+            line-height: 1.6;
+            font-size: 14.5px;
+        }
+        .ad-box .ad-letter { font-weight: 800; color: var(--accent); font-size: 16px; }
+        .match-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 15px; line-height: 1.55; }
+        .match-row .match-text { flex: 1 1 420px; font-weight: 600; color: var(--primary); }
+        .match-row select { width: auto; min-width: 110px; padding: 9px 12px; }
+        .sign-box {
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 14px 0 8px 0;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+        .form-grid .form-group { margin-bottom: 0; }
+        audio { width: 100%; margin: 10px 0 14px 0; }
+        .exam-footer-note {
+            margin-top: 28px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.75;
+        }
+        .exam-footer-note .viel-erfolg { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+        .exam-footer-note .teacher-info { font-size: 15px; font-weight: 600; color: #334155; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--primary);
+            color: #ffffff;
+            margin-top: 22px;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .btn:hover { opacity: 0.93; }
+        .btn:active { transform: scale(0.995); }
+        .btn:disabled { opacity: 0.55; cursor: wait; }
+        .btn-record {
+            display: inline-block;
+            width: auto;
+            background: var(--accent);
+            padding: 11px 22px;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+        .btn-record.recording { background: #15803d; animation: pulse 1.3s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+        .record-status { margin-top: 10px; font-weight: 600; font-size: 14px; color: #475569; }
+        .submit-error {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            color: #991b1b;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+        .results-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+        .results-panel h3 { margin: 0 0 10px 0; }
+        .results-score { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 12px; color: var(--primary); }
+        .results-parts { font-size: 15px; line-height: 1.9; text-align: center; }
+        .results-note { font-size: 13.5px; color: #475569; margin-top: 12px; text-align: center; line-height: 1.65; }
+        .thank-you-box { text-align: center; padding: 30px 15px; line-height: 1.8; font-size: 17px; }
+        ul.prompt-list { margin: 6px 0 6px 0; padding-left: 22px; line-height: 1.8; font-size: 15px; }
+        .topic-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+        .topic-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .topic-card .topic { font-weight: 800; color: var(--accent); font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-contact-bar">
+        <span>German Capsules – Herr Ahmed Nady</span>
+        <span>📱 WhatsApp: 01003248685</span>
+    </div>
+
+    <!-- Startseite -->
+    <div id="step-intro" class="step active">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>German Capsules – Herr Ahmed Nady</h2>
+            <h3>Modelltest – Start Deutsch 1 (A1)</h3>
+        </div>
+
+        <div class="reading-box">
+            <p><strong>Die Prüfung besteht aus vier Teilen:</strong> Hören, Lesen, Schreiben und Sprechen.</p>
+            <p>Hören und Lesen werden automatisch ausgewertet. Schreiben (Teil 2) und Sprechen werden von Herrn Ahmed Nady persönlich ausgewertet.</p>
+            <p style="margin-bottom: 0;">Wörterbücher sind nicht erlaubt. Viel Erfolg!</p>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="studentName">Vollständiger Name</label>
+            <input type="text" id="studentName" placeholder="Vor- und Nachname" required>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="studentEmail">E-Mail-Adresse</label>
+            <input type="email" id="studentEmail" placeholder="name@example.com" required>
+        </div>
+
+        <button type="button" class="btn" id="startBtn" onclick="startExam()">Test starten</button>
+    </div>
+
+    <!-- Prüfungsseite -->
+    <div id="step-exam" class="step">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>Modelltest – Start Deutsch 1 (A1)</h2>
+        </div>
+
+        <!-- ================= HÖREN ================= -->
+        <div class="main-badge">Hören</div>
+        <p class="main-intro">Sie hören kurze Gespräche und einen Bericht. Zu jedem Text gibt es Aufgaben. Lesen Sie zuerst die Aufgabe, hören Sie dann den Text dazu. Kreuzen Sie die richtige Lösung an.</p>
+
+        <!-- Hören Teil 1 -->
+        <div class="section-badge">Hören – Teil 1</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören den Text zweimal.</div>
+            <audio controls preload="auto">
+                <source src="Beim_Arzt.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">1. Was hat Herr Zimmermann?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h1_1" value="Halsschmerzen und Ohrenschmerzen"><span class="letter">a)</span><span>Halsschmerzen und Ohrenschmerzen</span></label>
+                <label class="option"><input type="radio" name="h1_1" value="Husten, Schnupfen und Fieber"><span class="letter">b)</span><span>Husten, Schnupfen und Fieber</span></label>
+                <label class="option"><input type="radio" name="h1_1" value="Rückenschmerzen"><span class="letter">c)</span><span>Rückenschmerzen</span></label>
+            </div>
+
+            <p class="q-text">2. Wie hoch ist seine Temperatur?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h1_2" value="38,5 Grad"><span class="letter">a)</span><span>38,5 Grad</span></label>
+                <label class="option"><input type="radio" name="h1_2" value="37 Grad"><span class="letter">b)</span><span>37 Grad</span></label>
+                <label class="option"><input type="radio" name="h1_2" value="39,5 Grad"><span class="letter">c)</span><span>39,5 Grad</span></label>
+            </div>
+
+            <p class="q-text">3. Was sagt der Arzt?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h1_3" value="Das ist eine schwere Grippe."><span class="letter">a)</span><span>Das ist eine schwere Grippe.</span></label>
+                <label class="option"><input type="radio" name="h1_3" value="Das ist ein Problem mit dem Hals."><span class="letter">b)</span><span>Das ist ein Problem mit dem Hals.</span></label>
+                <label class="option"><input type="radio" name="h1_3" value="Das ist eine normale Erkältung."><span class="letter">c)</span><span>Das ist eine normale Erkältung.</span></label>
+            </div>
+
+            <p class="q-text">4. Wie lange soll Herr Zimmermann zu Hause bleiben?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h1_4" value="Zwei oder drei Tage"><span class="letter">a)</span><span>Zwei oder drei Tage</span></label>
+                <label class="option"><input type="radio" name="h1_4" value="Eine Woche"><span class="letter">b)</span><span>Eine Woche</span></label>
+                <label class="option"><input type="radio" name="h1_4" value="Einen Monat"><span class="letter">c)</span><span>Einen Monat</span></label>
+            </div>
+
+            <p class="q-text">5. Was soll Herr Zimmermann diese Woche <u>nicht</u> machen?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h1_5" value="Spazieren gehen"><span class="letter">a)</span><span>Spazieren gehen</span></label>
+                <label class="option"><input type="radio" name="h1_5" value="Ins Fitnessstudio gehen"><span class="letter">b)</span><span>Ins Fitnessstudio gehen</span></label>
+                <label class="option"><input type="radio" name="h1_5" value="Heißen Tee trinken"><span class="letter">c)</span><span>Heißen Tee trinken</span></label>
+            </div>
+        </div>
+
+        <!-- Hören Teil 2 -->
+        <div class="section-badge">Hören – Teil 2</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Sie hören einen Bericht über Freizeittrends. Ist die Aussage richtig oder falsch? Kreuzen Sie an.</div>
+            <audio controls preload="auto">
+                <source src="Freizeittrends.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">6. Radfahren und im Garten arbeiten waren früher sehr beliebt.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h2_6" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="h2_6" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">7. Der Kinobesuch ist heute beliebter als früher.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h2_7" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="h2_7" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">8. Junge Leute verbringen täglich mehr als vier Stunden im Netz.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h2_8" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="h2_8" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">9. Mehr als 50 Prozent der Deutschen treiben regelmäßig Sport.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h2_9" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="h2_9" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">10. Fitness und Workout sind die beliebtesten Sportarten.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h2_10" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="h2_10" value="falsch"><span>falsch</span></label>
+            </div>
+        </div>
+
+        <!-- Hören Teil 3 -->
+        <div class="section-badge">Hören – Teil 3</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Sie hören ein Telefongespräch. Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören den Text zweimal.</div>
+            <audio controls preload="auto">
+                <source src="Waschmaschine_A1.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">11. Wo ist die Waschmaschine?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h3_11" value="In der Küche"><span class="letter">a)</span><span>In der Küche</span></label>
+                <label class="option"><input type="radio" name="h3_11" value="Im Keller"><span class="letter">b)</span><span>Im Keller</span></label>
+                <label class="option"><input type="radio" name="h3_11" value="Im Bad"><span class="letter">c)</span><span>Im Bad</span></label>
+            </div>
+
+            <p class="q-text">12. Seit wann funktioniert die Waschmaschine nicht mehr?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h3_12" value="Seit gestern"><span class="letter">a)</span><span>Seit gestern</span></label>
+                <label class="option"><input type="radio" name="h3_12" value="Seit einer Woche"><span class="letter">b)</span><span>Seit einer Woche</span></label>
+                <label class="option"><input type="radio" name="h3_12" value="Seit heute Morgen"><span class="letter">c)</span><span>Seit heute Morgen</span></label>
+            </div>
+
+            <p class="q-text">13. Was macht die Waschmaschine?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h3_13" value="Sie ist sehr laut."><span class="letter">a)</span><span>Sie ist sehr laut.</span></label>
+                <label class="option"><input type="radio" name="h3_13" value="Sie nimmt kein Wasser."><span class="letter">b)</span><span>Sie nimmt kein Wasser.</span></label>
+                <label class="option"><input type="radio" name="h3_13" value="Sie bleibt stehen und blinkt."><span class="letter">c)</span><span>Sie bleibt stehen und blinkt.</span></label>
+            </div>
+
+            <p class="q-text">14. Welchen Tag nennt der Mann zuerst für seinen Besuch?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h3_14" value="Mittwoch"><span class="letter">a)</span><span>Mittwoch</span></label>
+                <label class="option"><input type="radio" name="h3_14" value="Donnerstag"><span class="letter">b)</span><span>Donnerstag</span></label>
+                <label class="option"><input type="radio" name="h3_14" value="Freitag"><span class="letter">c)</span><span>Freitag</span></label>
+            </div>
+
+            <p class="q-text">15. Wann meldet sich der Mann am Telefon?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h3_15" value="Am Mittwochmorgen"><span class="letter">a)</span><span>Am Mittwochmorgen</span></label>
+                <label class="option"><input type="radio" name="h3_15" value="Am Donnerstagabend"><span class="letter">b)</span><span>Am Donnerstagabend</span></label>
+                <label class="option"><input type="radio" name="h3_15" value="Heute Abend"><span class="letter">c)</span><span>Heute Abend</span></label>
+            </div>
+        </div>
+
+        <!-- ================= LESEN ================= -->
+        <div class="main-badge">Lesen</div>
+        <p class="main-intro">Sie lesen kurze E-Mails, Anzeigen und Schilder. Zu jedem Text gibt es Aufgaben. Kreuzen Sie die richtige Lösung an.</p>
+
+        <!-- Lesen Teil 1 -->
+        <div class="section-badge">Lesen – Teil 1</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie die beiden Texte und die Aufgaben 1 bis 5. Ist die Aussage richtig oder falsch? Kreuzen Sie an.</div>
+
+            <div class="reading-box">
+                <p><strong>Text 1</strong></p>
+                <p>Lieber Tom,</p>
+                <p>am Samstag habe ich Geburtstag und mache eine Party in meinem Garten. Die Party beginnt um 18 Uhr. Es kommen viele Freunde aus dem Deutschkurs. Kannst du einen Salat mitbringen? Getränke und Kuchen kaufe ich. Bitte antworte mir bis Donnerstag.</p>
+                <p style="margin-bottom: 0;">Liebe Grüße<br>Sara</p>
+            </div>
+
+            <p class="q-text">1. Saras Party ist am Samstag um 18 Uhr.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l1_1" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l1_1" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">2. Tom soll Getränke und Kuchen kaufen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l1_2" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l1_2" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">3. Tom soll Sara bis Donnerstag antworten.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l1_3" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l1_3" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <div class="reading-box" style="margin-top: 20px;">
+                <p><strong>Text 2</strong></p>
+                <p>Hallo Lena,</p>
+                <p>morgen beginnt mein neuer Job im Krankenhaus. Ich arbeite von Montag bis Freitag, immer von 7 bis 15 Uhr. Am Wochenende habe ich frei. Hast du am Sonntag Zeit? Wir können zusammen im Park spazieren gehen.</p>
+                <p style="margin-bottom: 0;">Bis bald<br>Mariam</p>
+            </div>
+
+            <p class="q-text">4. Mariam arbeitet auch am Wochenende.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l1_4" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l1_4" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">5. Mariam möchte am Sonntag mit Lena spazieren gehen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l1_5" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l1_5" value="falsch"><span>falsch</span></label>
+            </div>
+        </div>
+
+        <!-- Lesen Teil 2 -->
+        <div class="section-badge">Lesen – Teil 2</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie die Anzeigen a–f und die Aufgaben 6 bis 10. Welche Anzeige passt? Wählen Sie die richtige Anzeige. Eine Anzeige bleibt übrig.</div>
+
+            <div class="ad-grid">
+                <div class="ad-box"><span class="ad-letter">a</span><br><strong>Sprachschule Aktiv</strong><br>Deutschkurse A1–B2, auch abends und am Wochenende. Kleine Gruppen, günstige Preise.</div>
+                <div class="ad-box"><span class="ad-letter">b</span><br><strong>Fahrradladen Rad &amp; Tat</strong><br>Neue und gebrauchte Fahrräder. Reparaturen in 24 Stunden.</div>
+                <div class="ad-box"><span class="ad-letter">c</span><br><strong>Hotel Zentrum, Berlin</strong><br>Ruhige Zimmer mit Frühstück, nur 5 Minuten vom Bahnhof.</div>
+                <div class="ad-box"><span class="ad-letter">d</span><br><strong>Sportverein Grün-Weiß</strong><br>Fußballtraining für Kinder von 6 bis 12 Jahren, jeden Dienstag und Donnerstag.</div>
+                <div class="ad-box"><span class="ad-letter">e</span><br><strong>Restaurant Bella Italia</strong><br>Pizza und Pasta wie in Italien. Täglich von 11 bis 23 Uhr geöffnet.</div>
+                <div class="ad-box"><span class="ad-letter">f</span><br><strong>Musikschule Klang</strong><br>Gitarre, Klavier und Geige lernen – Unterricht für Kinder und Erwachsene.</div>
+            </div>
+
+            <div class="match-row">
+                <span class="match-text">6. Sie möchten am Abend Deutsch lernen.</span>
+                <select id="l2_6"><option value="">– wählen –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select>
+            </div>
+            <div class="match-row">
+                <span class="match-text">7. Ihr Fahrrad ist kaputt und muss schnell repariert werden.</span>
+                <select id="l2_7"><option value="">– wählen –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select>
+            </div>
+            <div class="match-row">
+                <span class="match-text">8. Sie suchen ein Zimmer in Berlin, in der Nähe vom Bahnhof.</span>
+                <select id="l2_8"><option value="">– wählen –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select>
+            </div>
+            <div class="match-row">
+                <span class="match-text">9. Ihr Sohn (8 Jahre) möchte Fußball spielen.</span>
+                <select id="l2_9"><option value="">– wählen –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select>
+            </div>
+            <div class="match-row" style="margin-bottom: 0;">
+                <span class="match-text">10. Sie möchten Gitarre spielen lernen.</span>
+                <select id="l2_10"><option value="">– wählen –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select>
+            </div>
+        </div>
+
+        <!-- Lesen Teil 3 -->
+        <div class="section-badge">Lesen – Teil 3</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie die Schilder und die Aufgaben 11 bis 15. Ist die Aussage richtig oder falsch? Kreuzen Sie an.</div>
+
+            <div class="sign-box">📚 Stadtbibliothek<br>Montag–Freitag: 9–18 Uhr · Samstag: geschlossen</div>
+            <p class="q-text">11. Am Samstag ist die Bibliothek geöffnet.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l3_11" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l3_11" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <div class="sign-box">🚆 Zug nach München<br>Abfahrt: 10:15 Uhr · Gleis 4</div>
+            <p class="q-text">12. Der Zug nach München fährt um Viertel nach zehn ab.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l3_12" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l3_12" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <div class="sign-box">🛒 Supermarkt Frisch<br>Frisches Brot jeden Morgen ab 7 Uhr</div>
+            <p class="q-text">13. Man kann ab 7 Uhr frisches Brot kaufen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l3_13" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l3_13" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <div class="sign-box">🩺 Arztpraxis Dr. Weber<br>Termine nur mit Anmeldung</div>
+            <p class="q-text">14. Man kann ohne Anmeldung zum Arzt gehen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l3_14" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l3_14" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <div class="sign-box">🏊 Schwimmbad<br>Kinder unter 6 Jahren nur mit Eltern</div>
+            <p class="q-text">15. Kinder unter sechs Jahren dürfen allein schwimmen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l3_15" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l3_15" value="falsch"><span>falsch</span></label>
+            </div>
+        </div>
+
+        <!-- ================= SCHREIBEN ================= -->
+        <div class="main-badge">Schreiben</div>
+        <p class="main-intro">Sie füllen ein Formular aus und schreiben eine kurze Nachricht.</p>
+
+        <!-- Schreiben Teil 1 -->
+        <div class="section-badge">Schreiben – Teil 1</div>
+        <div class="question-card">
+            <div class="q-title">Ihr Freund Omar Adel möchte einen Deutschkurs machen. Lesen Sie seine Daten und füllen Sie das Formular aus.</div>
+
+            <div class="reading-box">
+                <p style="margin-bottom: 0;"><strong>Omar Adel</strong>, geboren am <strong>12.03.2001</strong> in <strong>Kairo</strong>. Er wohnt in der <strong>Nilstraße 15, 11511 Kairo</strong>. Seine Telefonnummer ist <strong>0100 1234567</strong>, seine E-Mail-Adresse ist <strong>omar.adel@example.com</strong>. Von Beruf ist er <strong>Krankenpfleger</strong>. Er möchte einen <strong>Deutschkurs A1</strong> machen. Der Kurs beginnt am <strong>5. Januar</strong>.</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="field-label" for="f_nachname">Nachname</label>
+                    <input type="text" id="f_nachname" placeholder="Nachname">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_vorname">Vorname</label>
+                    <input type="text" id="f_vorname" placeholder="Vorname">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_geburtsdatum">Geburtsdatum</label>
+                    <input type="text" id="f_geburtsdatum" placeholder="TT.MM.JJJJ">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_geburtsort">Geburtsort</label>
+                    <input type="text" id="f_geburtsort" placeholder="Geburtsort">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_strasse">Straße und Hausnummer</label>
+                    <input type="text" id="f_strasse" placeholder="Straße und Hausnummer">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_plz_ort">Postleitzahl und Ort</label>
+                    <input type="text" id="f_plz_ort" placeholder="PLZ und Ort">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_telefon">Telefon</label>
+                    <input type="text" id="f_telefon" placeholder="Telefonnummer">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_email">E-Mail</label>
+                    <input type="text" id="f_email" placeholder="E-Mail-Adresse">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_beruf">Beruf</label>
+                    <input type="text" id="f_beruf" placeholder="Beruf">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="f_kurs">Kurs</label>
+                    <input type="text" id="f_kurs" placeholder="Kurs">
+                </div>
+            </div>
+        </div>
+
+        <!-- Schreiben Teil 2 -->
+        <div class="section-badge">Schreiben – Teil 2</div>
+        <div class="question-card">
+            <div class="q-title">Ihre Freundin Lena macht am Samstag eine Geburtstagsparty. Sie können leider nicht kommen. Schreiben Sie eine Nachricht an Lena (ca. 30–40 Wörter). Schreiben Sie etwas zu allen drei Punkten:</div>
+            <ul class="prompt-list">
+                <li>Entschuldigen Sie sich.</li>
+                <li>Warum können Sie nicht kommen?</li>
+                <li>Schlagen Sie ein anderes Treffen vor.</li>
+            </ul>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="freeWriting">Ihre Nachricht</label>
+                <textarea id="freeWriting" placeholder="Liebe Lena, ..."></textarea>
+            </div>
+        </div>
+
+        <!-- ================= SPRECHEN ================= -->
+        <div class="main-badge">Sprechen</div>
+        <p class="main-intro">Sprechen Sie zu allen drei Teilen. Machen Sie <strong>eine</strong> Aufnahme für den ganzen Teil Sprechen. Sprechen Sie langsam und deutlich.</p>
+
+        <div class="section-badge">Sprechen – Teil 1</div>
+        <div class="question-card">
+            <div class="q-title">Sich vorstellen. Sagen Sie etwas über sich:</div>
+            <ul class="prompt-list">
+                <li>Name</li>
+                <li>Alter</li>
+                <li>Wohnort</li>
+                <li>Sprachen</li>
+                <li>Beruf</li>
+                <li>Hobby</li>
+            </ul>
+            <p style="margin: 8px 0 0 0;">Buchstabieren Sie auch Ihren Vornamen.</p>
+        </div>
+
+        <div class="section-badge">Sprechen – Teil 2</div>
+        <div class="question-card">
+            <div class="q-title">Um Informationen bitten und Informationen geben. Wählen Sie ein Thema und stellen Sie Fragen zu den Wörtern. Antworten Sie auch selbst auf die Fragen.</div>
+            <div class="topic-cards">
+                <div class="topic-card"><span class="topic">Thema: Reisen</span><br>Hotel?<br>Preis?<br>Frühstück?<br>Zug oder Bus?</div>
+                <div class="topic-card"><span class="topic">Thema: Essen</span><br>Lieblingsessen?<br>Frühstück?<br>Restaurant?<br>Kochen?</div>
+                <div class="topic-card"><span class="topic">Thema: Freizeit</span><br>Hobby?<br>Sport?<br>Musik?<br>Wochenende?</div>
+            </div>
+        </div>
+
+        <div class="section-badge">Sprechen – Teil 3</div>
+        <div class="question-card">
+            <div class="q-title">Bitten formulieren und darauf reagieren. Formulieren Sie Bitten und reagieren Sie darauf, zum Beispiel:</div>
+            <ul class="prompt-list">
+                <li>Das Fenster ist zu. Es ist warm. → Bitten Sie: „Können Sie bitte das Fenster öffnen?“</li>
+                <li>Sie brauchen einen Stift. → Bitten Sie Ihren Partner / Ihre Partnerin.</li>
+                <li>Ihr Partner / Ihre Partnerin bittet Sie: „Kannst du mir bitte helfen?“ → Reagieren Sie.</li>
+            </ul>
+
+            <button type="button" id="recordBtn" class="btn btn-record" onclick="toggleRecording()">Aufnahme starten</button>
+            <div id="recordStatus" class="record-status">Keine Aufnahme gestartet.</div>
+            <audio id="recordedAudio" controls style="display: none; margin-top: 12px;"></audio>
+        </div>
+
+        <div class="exam-footer-note">
+            <div class="viel-erfolg">Viel Erfolg</div>
+            <div class="teacher-info">Herr Ahmed Nady | 📱 WhatsApp: 01003248685</div>
+        </div>
+
+        <div id="submitError" class="submit-error"></div>
+
+        <button type="button" class="btn" id="submitBtn" onclick="submitExam()">Test absenden</button>
+    </div>
+
+    <!-- Ergebnisseite -->
+    <div id="step-done" class="step">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>German Capsules – Herr Ahmed Nady</h2>
+        </div>
+        <div class="thank-you-box">
+            <h3>Vielen Dank für Ihre Teilnahme!</h3>
+            <p>Ihre Antworten wurden erfolgreich übermittelt und werden ausgewertet.</p>
+        </div>
+        <div id="resultsPanel" class="results-panel">
+            <h3>Dein Ergebnis</h3>
+            <p id="scoreLine" class="results-score"></p>
+            <div id="partsLine" class="results-parts"></div>
+            <p class="results-note">Schreiben (Teil 2) und Sprechen werden von Herrn Ahmed Nady persönlich ausgewertet. Du bekommst dein Gesamtergebnis bald.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHgAA8PHc-P-z8MBf0pKu_CVjIK9AZepl-VTpsdResP2s3dIPQcqDtN4itREwCaLu5GQ/exec";
+
+    // Automatisch ausgewertete Aufgaben: Hören (15) + Lesen (15) + Formular (10) = 40 Punkte.
+    // "correct" = genaue Antwort (Radio/Select), "accepted" = erlaubte Schreibweisen (Formular).
+    const ANSWER_KEY = {
+        // Hören Teil 1 – Beim Arzt (a/b/c)
+        h1_1: { section: "Hören", label: "Hören Teil 1, Aufgabe 1 (Was hat Herr Zimmermann?)", correct: "Husten, Schnupfen und Fieber" },
+        h1_2: { section: "Hören", label: "Hören Teil 1, Aufgabe 2 (Temperatur)", correct: "38,5 Grad" },
+        h1_3: { section: "Hören", label: "Hören Teil 1, Aufgabe 3 (Was sagt der Arzt?)", correct: "Das ist eine normale Erkältung." },
+        h1_4: { section: "Hören", label: "Hören Teil 1, Aufgabe 4 (Zu Hause bleiben)", correct: "Zwei oder drei Tage" },
+        h1_5: { section: "Hören", label: "Hören Teil 1, Aufgabe 5 (Nicht machen)", correct: "Ins Fitnessstudio gehen" },
+        // Hören Teil 2 – Freizeittrends (richtig/falsch)
+        h2_6: { section: "Hören", label: "Hören Teil 2, Aufgabe 6 (Radfahren/Garten früher beliebt)", correct: "richtig" },
+        h2_7: { section: "Hören", label: "Hören Teil 2, Aufgabe 7 (Kinobesuch heute beliebter)", correct: "falsch" },
+        h2_8: { section: "Hören", label: "Hören Teil 2, Aufgabe 8 (Junge Leute über 4 Stunden im Netz)", correct: "richtig" },
+        h2_9: { section: "Hören", label: "Hören Teil 2, Aufgabe 9 (Über 50 % regelmäßig Sport)", correct: "falsch" },
+        h2_10: { section: "Hören", label: "Hören Teil 2, Aufgabe 10 (Fitness/Workout am beliebtesten)", correct: "richtig" },
+        // Hören Teil 3 – Waschmaschine (a/b/c)
+        h3_11: { section: "Hören", label: "Hören Teil 3, Aufgabe 11 (Wo ist die Waschmaschine?)", correct: "Im Keller" },
+        h3_12: { section: "Hören", label: "Hören Teil 3, Aufgabe 12 (Seit wann kaputt?)", correct: "Seit gestern" },
+        h3_13: { section: "Hören", label: "Hören Teil 3, Aufgabe 13 (Was macht die Maschine?)", correct: "Sie bleibt stehen und blinkt." },
+        h3_14: { section: "Hören", label: "Hören Teil 3, Aufgabe 14 (Erster genannter Tag)", correct: "Donnerstag" },
+        h3_15: { section: "Hören", label: "Hören Teil 3, Aufgabe 15 (Anruf am Mittwochmorgen)", correct: "Am Mittwochmorgen" },
+        // Lesen Teil 1 – zwei Texte (richtig/falsch)
+        l1_1: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 1 (Party Samstag 18 Uhr)", correct: "richtig" },
+        l1_2: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 2 (Tom kauft Getränke/Kuchen)", correct: "falsch" },
+        l1_3: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 3 (Antwort bis Donnerstag)", correct: "richtig" },
+        l1_4: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 4 (Mariam arbeitet am Wochenende)", correct: "falsch" },
+        l1_5: { section: "Lesen", label: "Lesen Teil 1, Aufgabe 5 (Sonntag spazieren gehen)", correct: "richtig" },
+        // Lesen Teil 2 – Anzeigen zuordnen (a–f)
+        l2_6: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 6 (Abends Deutsch lernen)", correct: "a" },
+        l2_7: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 7 (Fahrrad reparieren)", correct: "b" },
+        l2_8: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 8 (Zimmer in Berlin)", correct: "c" },
+        l2_9: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 9 (Sohn möchte Fußball spielen)", correct: "d" },
+        l2_10: { section: "Lesen", label: "Lesen Teil 2, Aufgabe 10 (Gitarre lernen)", correct: "f" },
+        // Lesen Teil 3 – Schilder (richtig/falsch)
+        l3_11: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 11 (Bibliothek Samstag geöffnet)", correct: "falsch" },
+        l3_12: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 12 (Zug Viertel nach zehn)", correct: "richtig" },
+        l3_13: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 13 (Brot ab 7 Uhr)", correct: "richtig" },
+        l3_14: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 14 (Arzt ohne Anmeldung)", correct: "falsch" },
+        l3_15: { section: "Lesen", label: "Lesen Teil 3, Aufgabe 15 (Kinder allein schwimmen)", correct: "falsch" },
+        // Schreiben Teil 1 – Formular (Omar Adel)
+        f_nachname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Nachname", accepted: ["adel"] },
+        f_vorname: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Vorname", accepted: ["omar"] },
+        f_geburtsdatum: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsdatum", accepted: ["12.03.2001", "12.3.2001", "12. märz 2001", "12.märz 2001", "12. märz. 2001"] },
+        f_geburtsort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Geburtsort", accepted: ["kairo", "cairo"] },
+        f_strasse: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Straße und Hausnummer", accepted: ["nilstraße 15", "nilstrasse 15", "nilstr. 15", "nilstr 15"] },
+        f_plz_ort: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: PLZ und Ort", accepted: ["11511 kairo", "11511, kairo", "11511 cairo"] },
+        f_telefon: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Telefon", accepted: ["01001234567"], digitsOnly: true },
+        f_email: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: E-Mail", accepted: ["omar.adel@example.com"] },
+        f_beruf: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Beruf", accepted: ["krankenpfleger"] },
+        f_kurs: { section: "Schreiben (Formular)", label: "Schreiben Teil 1, Formular: Kurs", accepted: ["deutschkurs a1", "deutsch a1", "deutschkurs", "a1"] }
+    };
+
+    function normalizeText(value) {
+        return String(value == null ? "" : value).trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+    }
+
+    function isCorrectAnswer(item, value) {
+        const raw = String(value == null ? "" : value).trim();
+        if (!raw) return false;
+        if (item.accepted) {
+            if (item.digitsOnly) {
+                return item.accepted.includes(raw.replace(/\D/g, ""));
+            }
+            return item.accepted.includes(normalizeText(raw));
+        }
+        return raw === item.correct;
+    }
+
+    function gradeAnswers(answers) {
+        const parts = {};
+        const unanswered = [];
+        let score = 0;
+        const ids = Object.keys(ANSWER_KEY);
+        ids.forEach((id) => {
+            const item = ANSWER_KEY[id];
+            if (!parts[item.section]) parts[item.section] = { score: 0, total: 0 };
+            parts[item.section].total++;
+            const value = answers ? answers[id] : "";
+            if (!String(value == null ? "" : value).trim()) unanswered.push(id);
+            if (isCorrectAnswer(item, value)) {
+                score++;
+                parts[item.section].score++;
+            }
+        });
+        const total = ids.length;
+        return {
+            score: score,
+            total: total,
+            percentage: total ? Math.round((score / total) * 100) : 0,
+            parts: parts,
+            unanswered: unanswered
+        };
+    }
+
+    function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
+    }
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let hasRecordedAudio = false;
+    let recordedBlob = null;
+    let recordTimer = null;
+    let recordStartTime = 0;
+
+    function startExam() {
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        if (!name) {
+            alert("Bitte füllen Sie Ihren Namen aus.");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            alert("Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@example.com).");
+            return;
+        }
+        document.getElementById("step-intro").classList.remove("active");
+        document.getElementById("step-intro").style.display = "none";
+        document.getElementById("step-exam").classList.add("active");
+        document.getElementById("step-exam").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    async function toggleRecording() {
+        const btn = document.getElementById("recordBtn");
+        const status = document.getElementById("recordStatus");
+        const player = document.getElementById("recordedAudio");
+
+        if (!isRecording) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size > 0) audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const mimeType = mediaRecorder.mimeType || "audio/webm";
+                    recordedBlob = new Blob(audioChunks, { type: mimeType });
+                    player.src = URL.createObjectURL(recordedBlob);
+                    player.style.display = "block";
+                    hasRecordedAudio = true;
+                    stream.getTracks().forEach((track) => track.stop());
+                    if (recordTimer) { clearInterval(recordTimer); recordTimer = null; }
+                    const seconds = Math.max(1, Math.round((Date.now() - recordStartTime) / 1000));
+                    status.textContent = "Aufnahme gespeichert (" + seconds + " Sekunden). Sie können sie anhören oder neu aufnehmen.";
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordStartTime = Date.now();
+                btn.textContent = "Aufnahme stoppen";
+                btn.classList.add("recording");
+                status.textContent = "Aufnahme läuft... (0 Sekunden)";
+                recordTimer = setInterval(() => {
+                    const seconds = Math.floor((Date.now() - recordStartTime) / 1000);
+                    status.textContent = "Aufnahme läuft... (" + seconds + " Sekunden)";
+                }, 1000);
+            } catch (err) {
+                alert("Mikrofonzugriff nicht möglich. Bitte erlauben Sie den Zugriff im Browser.");
+            }
+        } else {
+            mediaRecorder.stop();
+            isRecording = false;
+            btn.textContent = "Neu aufnehmen";
+            btn.classList.remove("recording");
+            status.textContent = "Aufnahme wird gespeichert...";
+        }
+    }
+
+    function collectAnswers() {
+        const answers = {};
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            const radio = document.querySelector('input[name="' + id + '"]:checked');
+            if (radio) { answers[id] = radio.value; return; }
+            const field = document.getElementById(id);
+            answers[id] = field ? field.value.trim() : "";
+        });
+        return answers;
+    }
+
+    function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = reader.result || "";
+                resolve(dataUrl.indexOf(",") !== -1 ? dataUrl.split(",")[1] : "");
+            };
+            reader.onerror = () => reject(new Error("Audio konnte nicht gelesen werden."));
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    async function submitExam() {
+        const submitBtn = document.getElementById("submitBtn");
+        const errorBox = document.getElementById("submitError");
+
+        if (isRecording) {
+            alert("Die Aufnahme läuft noch. Bitte stoppen Sie zuerst die Aufnahme und senden Sie den Test dann ab.");
+            document.getElementById("recordBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        if (!name || !isValidEmail(email)) {
+            alert("Bitte prüfen Sie Ihren Namen und Ihre E-Mail-Adresse.");
+            return;
+        }
+
+        const answers = collectAnswers();
+        const grading = gradeAnswers(answers);
+
+        if (grading.unanswered.length > 0) {
+            const proceed = confirm(
+                "Sie haben " + grading.unanswered.length + " von " + grading.total +
+                " automatisch ausgewerteten Aufgaben nicht beantwortet.\n\n" +
+                "Möchten Sie den Test trotzdem absenden?"
+            );
+            if (!proceed) return;
+        }
+
+        const responses = { Exam: "Modelltest Start Deutsch 1" };
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            responses[ANSWER_KEY[id].label] = answers[id] ? answers[id] : "keine Antwort";
+        });
+        responses["Sprechen (Aufnahme)"] = hasRecordedAudio ? "Ja" : "Nein";
+
+        const payload = {
+            name: name,
+            email: email,
+            dropdownScore: grading.score,
+            totalDropdown: grading.total,
+            percentage: grading.percentage,
+            responses: responses,
+            freeWriting: document.getElementById("freeWriting").value.trim(),
+            hasRecordedAudio: hasRecordedAudio
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Wird gesendet...";
+        errorBox.style.display = "none";
+        errorBox.textContent = "";
+
+        try {
+            if (recordedBlob) {
+                payload.audioBase64 = await blobToBase64(recordedBlob);
+                payload.audioMime = recordedBlob.type || "audio/webm";
+                const ext = payload.audioMime.indexOf("mp4") !== -1 ? "mp4" : "webm";
+                const safeName = name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
+                payload.audioFilename = "aufnahme-modelltest-" + safeName + "." + ext;
+            }
+
+            // text/plain vermeidet einen CORS-Preflight; das Apps Script liest den JSON-Text
+            // aus e.postData.contents. Die Antwort ist "opaque" (no-cors): Das Promise
+            // erfüllt sich nur, wenn die Anfrage den Server erreicht hat, und schlägt
+            // bei Netzwerkfehlern fehl – erst dann zeigen wir den Erfolg an.
+            await fetch(APPS_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+        } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Erneut absenden";
+            errorBox.innerHTML = "<strong>Das Absenden ist fehlgeschlagen.</strong> Ihre Antworten sind noch da und wurden nicht gelöscht. Bitte prüfen Sie Ihre Internetverbindung und klicken Sie auf „Erneut absenden“.";
+            errorBox.style.display = "block";
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        document.getElementById("scoreLine").textContent =
+            grading.score + " von " + grading.total + " Punkten (" + grading.percentage + " %)";
+        document.getElementById("partsLine").innerHTML = Object.keys(grading.parts).map((section) => {
+            const part = grading.parts[section];
+            return section + ": " + part.score + " / " + part.total;
+        }).join("<br>");
+
+        document.getElementById("step-exam").classList.remove("active");
+        document.getElementById("step-exam").style.display = "none";
+        document.getElementById("step-done").classList.add("active");
+        document.getElementById("step-done").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
