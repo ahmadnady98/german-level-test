@@ -5,6 +5,9 @@
  *  1. Speichert die Audioaufnahme (falls vorhanden) in Google Drive
  *     (Ordner "A1-Test-Aufnahmen") und legt einen Link dazu in die E-Mail.
  *  2. Schickt dem Lehrer eine E-Mail mit allen Antworten + Link zur Aufnahme.
+ *     Falsche Antworten (wrongKeys aus dem Modelltest) erscheinen rot
+ *     mit der richtigen Lösung daneben. Alte Payloads ohne wrongKeys
+ *     (alter Test) erzeugen eine normale E-Mail ohne Rot.
  *  3. Schickt dem Schüler eine Danke-E-Mail (deutsch).
  *
  * EINRICHTUNG (einmalig):
@@ -61,14 +64,34 @@ function doPost(e) {
         data.percentage +
         " %)"
     );
+    const sectionScores =
+      data.sectionScores && typeof data.sectionScores === "object"
+        ? data.sectionScores
+        : null;
+    if (sectionScores) {
+      lines.push(
+        "Hören: " + (sectionScores.hoeren || "-") +
+          " · Lesen: " + (sectionScores.lesen || "-") +
+          " · Formular: " + (sectionScores.formular || "-")
+      );
+    }
     lines.push("");
     lines.push("Audioaufnahme: " + audioLink);
     lines.push("");
     lines.push("Alle Antworten:");
     const responses = data.responses || {};
+    const wrongKeys = Array.isArray(data.wrongKeys) ? data.wrongKeys : [];
+    const correctAnswers =
+      data.correctAnswers && typeof data.correctAnswers === "object"
+        ? data.correctAnswers
+        : {};
     Object.keys(responses).forEach(function (k) {
       const v = responses[k];
-      lines.push("  " + k + ": " + (Array.isArray(v) ? v.join(", ") : v));
+      let line = "  " + k + ": " + (Array.isArray(v) ? v.join(", ") : v);
+      if (wrongKeys.indexOf(k) !== -1) {
+        line += "  ✗ falsch — richtig: " + (correctAnswers[k] || "");
+      }
+      lines.push(line);
     });
     lines.push("");
     lines.push("Freies Schreiben:");
@@ -119,6 +142,7 @@ function doPost(e) {
         data.totalDropdown +
         ")",
       body: lines.join("\n"),
+      htmlBody: buildTeacherEmailHtml_(data, audioLink),
     });
 
     // --- 3. Danke-E-Mail an den Schüler ---
@@ -152,4 +176,105 @@ function getOrCreateFolder(name) {
   const folders = DriveApp.getFoldersByName(name);
   if (folders.hasNext()) return folders.next();
   return DriveApp.createFolder(name);
+}
+
+function escapeHtml_(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// HTML-Version der Lehrer-E-Mail. Falsche Antworten (data.wrongKeys) werden
+// rot dargestellt, mit der richtigen Lösung (data.correctAnswers) daneben.
+// Fehlen diese Felder (alter Test), ist die E-Mail ganz normal ohne Rot.
+function buildTeacherEmailHtml_(data, audioLink) {
+  const responses = data.responses || {};
+  const wrongKeys = Array.isArray(data.wrongKeys) ? data.wrongKeys : [];
+  const correctAnswers =
+    data.correctAnswers && typeof data.correctAnswers === "object"
+      ? data.correctAnswers
+      : {};
+  const sectionScores =
+    data.sectionScores && typeof data.sectionScores === "object"
+      ? data.sectionScores
+      : null;
+
+  const html = [];
+  html.push('<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222;">');
+  html.push("<h2>Neues A1-Abschluss-Test-Ergebnis</h2>");
+  html.push("<p><strong>Name:</strong> " + escapeHtml_(data.name || "") + "<br>");
+  html.push("<strong>E-Mail:</strong> " + escapeHtml_(data.email || "") + "<br>");
+  html.push(
+    "<strong>Multiple-Choice:</strong> " +
+      escapeHtml_(data.dropdownScore) +
+      " von " +
+      escapeHtml_(data.totalDropdown) +
+      " richtig (" +
+      escapeHtml_(data.percentage) +
+      " %)"
+  );
+  if (sectionScores) {
+    html.push(
+      "<br><strong>Hören:</strong> " + escapeHtml_(sectionScores.hoeren || "-") +
+        " &middot; <strong>Lesen:</strong> " + escapeHtml_(sectionScores.lesen || "-") +
+        " &middot; <strong>Formular:</strong> " + escapeHtml_(sectionScores.formular || "-")
+    );
+  }
+  html.push("</p>");
+  if (audioLink && audioLink !== "Keine Aufnahme") {
+    html.push(
+      '<p><strong>Audioaufnahme:</strong> <a href="' +
+        escapeHtml_(audioLink) +
+        '">' +
+        escapeHtml_(audioLink) +
+        "</a></p>"
+    );
+  } else {
+    html.push("<p><strong>Audioaufnahme:</strong> Keine Aufnahme</p>");
+  }
+
+  html.push("<h3>Alle Antworten:</h3>");
+  html.push('<table style="border-collapse: collapse;">');
+  Object.keys(responses).forEach(function (k) {
+    const v = responses[k];
+    const value = Array.isArray(v) ? v.join(", ") : v;
+    if (wrongKeys.indexOf(k) !== -1) {
+      html.push(
+        '<tr style="color: #b00020; background-color: #fdecea;">' +
+          '<td style="padding: 4px 10px 4px 4px; vertical-align: top;">' +
+          escapeHtml_(k) +
+          "</td>" +
+          '<td style="padding: 4px; vertical-align: top;"><strong>' +
+          escapeHtml_(value) +
+          "</strong> ✗ falsch — richtig: <strong>" +
+          escapeHtml_(correctAnswers[k] || "") +
+          "</strong></td></tr>"
+      );
+    } else {
+      html.push(
+        '<tr><td style="padding: 4px 10px 4px 4px; vertical-align: top;">' +
+          escapeHtml_(k) +
+          '</td><td style="padding: 4px; vertical-align: top;">' +
+          escapeHtml_(value) +
+          "</td></tr>"
+      );
+    }
+  });
+  html.push("</table>");
+
+  html.push("<h3>Freies Schreiben:</h3>");
+  html.push(
+    '<div style="white-space: pre-wrap; border: 1px solid #ddd; padding: 10px;">' +
+      escapeHtml_(data.freeWriting || "(leer)") +
+      "</div>"
+  );
+  html.push(
+    "<p><strong>Audio aufgenommen:</strong> " +
+      (data.hasRecordedAudio ? "Ja" : "Nein") +
+      "</p>"
+  );
+  html.push("</div>");
+  return html.join("\n");
 }
