@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einstufungstest Deutsch (A1–B2) – German Capsules</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.93);
+            --box-bg: rgba(248, 250, 252, 0.96);
+            --border: #cbd5e1;
+            --text: #0f172a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 25px 15px;
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+            background-color: #f8fafc;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("logo.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: min(72vw, 680px) auto;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 34px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .top-contact-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .brand-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .brand-logo-banner {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 14px auto;
+            border-radius: 10px;
+        }
+        h1, h2, h3 { margin: 8px 0; color: var(--primary); text-align: center; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .form-group { margin-bottom: 18px; }
+        label.field-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.12);
+        }
+        textarea { min-height: 150px; resize: vertical; }
+        .main-badge {
+            display: block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 19px;
+            text-align: center;
+            margin: 34px 0 6px 0;
+        }
+        .main-intro { font-size: 14.5px; color: #334155; line-height: 1.65; margin: 8px 2px 4px 2px; }
+        .section-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 26px 0 14px 0;
+        }
+        .question-card {
+            background: var(--box-bg);
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .audio-card { border-left-color: #15803d; background: rgba(240, 253, 244, 0.96); }
+        .q-title { font-weight: 700; margin-bottom: 12px; font-size: 15.5px; line-height: 1.55; }
+        .q-text { font-weight: 600; margin: 16px 0 8px 0; font-size: 15px; line-height: 1.55; color: var(--primary); }
+        .q-text:first-of-type { margin-top: 4px; }
+        .options { display: grid; gap: 8px; }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .option:hover { border-color: var(--primary); }
+        .option input[type="radio"] { width: 17px; height: 17px; cursor: pointer; flex-shrink: 0; }
+        .option .letter { font-weight: 800; color: var(--primary); }
+        .reading-box {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+        .reading-box p { margin: 0 0 10px 0; }
+        .reading-box p:last-child { margin-bottom: 0; }
+        audio { width: 100%; margin: 10px 0 14px 0; }
+        .exam-footer-note {
+            margin-top: 28px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.75;
+        }
+        .exam-footer-note .viel-erfolg { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+        .exam-footer-note .teacher-info { font-size: 15px; font-weight: 600; color: #334155; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--primary);
+            color: #ffffff;
+            margin-top: 22px;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .btn:hover { opacity: 0.93; }
+        .btn:active { transform: scale(0.995); }
+        .btn:disabled { opacity: 0.55; cursor: wait; }
+        .btn-record {
+            display: inline-block;
+            width: auto;
+            background: var(--accent);
+            padding: 11px 22px;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+        .btn-record.recording { background: #15803d; animation: pulse 1.3s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+        .record-status { margin-top: 10px; font-weight: 600; font-size: 14px; color: #475569; }
+        .submit-error {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            color: #991b1b;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+        .results-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+        .results-panel h3 { margin: 0 0 10px 0; }
+        .level-label { font-size: 15px; font-weight: 700; text-align: center; color: var(--primary); }
+        .level-result { font-size: 34px; font-weight: 800; text-align: center; color: var(--accent); margin: 4px 0 12px 0; }
+        .results-score { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 12px; color: var(--primary); }
+        .results-parts { font-size: 15px; line-height: 1.9; text-align: center; }
+        .results-note { font-size: 13.5px; color: #475569; margin-top: 12px; text-align: center; line-height: 1.65; }
+        .thank-you-box { text-align: center; padding: 30px 15px; line-height: 1.8; font-size: 17px; }
+        ul.prompt-list { margin: 6px 0 6px 0; padding-left: 22px; line-height: 1.8; font-size: 15px; }
+        .topic-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+        .topic-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .topic-card .topic { font-weight: 800; color: var(--accent); font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-contact-bar">
+        <span>German Capsules – Herr Ahmed Nady</span>
+        <span>📱 WhatsApp: 01003248685</span>
+    </div>
+
+    <!-- Startseite -->
+    <div id="step-intro" class="step active">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>German Capsules – Herr Ahmed Nady</h2>
+            <h3>Einstufungstest Deutsch (A1–B2)</h3>
+        </div>
+
+        <div class="reading-box">
+            <p><strong>Dieser Test zeigt, welches Deutschniveau Sie haben: A1, A2, B1 oder B2.</strong></p>
+            <p>Der Test besteht aus vier Teilen: <strong>Hören, Lesen, Schreiben und Sprechen</strong>. Die Aufgaben werden Schritt für Schritt schwieriger: Sie beginnen mit A1 und gehen bis B2. Antworten Sie auf alles, was Sie können – wenn eine Aufgabe zu schwer ist, raten Sie einfach oder lassen Sie sie aus.</p>
+            <p>Hören und Lesen werden automatisch ausgewertet. Schreiben und Sprechen werden von Herrn Ahmed Nady persönlich ausgewertet. Ihr endgültiges Niveau bekommen Sie nach der Auswertung per E-Mail.</p>
+            <p style="margin-bottom: 0;">Wörterbücher sind nicht erlaubt. Viel Erfolg!</p>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="studentName">Vollständiger Name</label>
+            <input type="text" id="studentName" placeholder="Vor- und Nachname" required>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label" for="studentEmail">E-Mail-Adresse</label>
+            <input type="email" id="studentEmail" placeholder="name@example.com" required>
+        </div>
+
+        <button type="button" class="btn" id="startBtn" onclick="startExam()">Test starten</button>
+    </div>
+
+    <!-- Testseite -->
+    <div id="step-exam" class="step">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>Einstufungstest Deutsch (A1–B2)</h2>
+        </div>
+
+        <!-- ================= HÖREN ================= -->
+        <div class="main-badge">Hören</div>
+        <p class="main-intro">Sie hören vier Texte: A1, A2, B1 und B2. Die Texte werden immer schwieriger. Lesen Sie zuerst die Aufgaben, hören Sie dann den Text dazu. Kreuzen Sie die richtige Lösung an: a, b oder c. Sie können jeden Text zweimal hören.</p>
+
+        <!-- Hören A1 -->
+        <div class="section-badge">Hören – A1</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Lena und Jonas treffen sich im Café. Was ist richtig? Kreuzen Sie an: a, b oder c.</div>
+            <audio controls preload="auto">
+                <source src="einstufung-hoeren-a1.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">1. Was trinkt Jonas?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a1_1" value="Einen Tee"><span class="letter">a)</span><span>Einen Tee</span></label>
+                <label class="option"><input type="radio" name="h_a1_1" value="Einen Kaffee mit Milch"><span class="letter">b)</span><span>Einen Kaffee mit Milch</span></label>
+                <label class="option"><input type="radio" name="h_a1_1" value="Ein Glas Wasser"><span class="letter">c)</span><span>Ein Glas Wasser</span></label>
+            </div>
+
+            <p class="q-text">2. Was essen Lena und Jonas im Café?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a1_2" value="Apfelkuchen"><span class="letter">a)</span><span>Apfelkuchen</span></label>
+                <label class="option"><input type="radio" name="h_a1_2" value="Brot mit Käse"><span class="letter">b)</span><span>Brot mit Käse</span></label>
+                <label class="option"><input type="radio" name="h_a1_2" value="Pizza"><span class="letter">c)</span><span>Pizza</span></label>
+            </div>
+
+            <p class="q-text">3. Wann geht Jonas in den Park?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a1_3" value="Um zwei Uhr"><span class="letter">a)</span><span>Um zwei Uhr</span></label>
+                <label class="option"><input type="radio" name="h_a1_3" value="Um drei Uhr"><span class="letter">b)</span><span>Um drei Uhr</span></label>
+                <label class="option"><input type="radio" name="h_a1_3" value="Am Abend"><span class="letter">c)</span><span>Am Abend</span></label>
+            </div>
+        </div>
+
+        <!-- Hören A2 -->
+        <div class="section-badge">Hören – A2</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Sie hören eine Nachricht von einer Sprachschule auf Ihrem Anrufbeantworter. Was ist richtig? Kreuzen Sie an: a, b oder c.</div>
+            <audio controls preload="auto">
+                <source src="einstufung-hoeren-a2.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">1. Wann beginnt der Deutschkurs?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a2_1" value="Am Montag"><span class="letter">a)</span><span>Am Montag</span></label>
+                <label class="option"><input type="radio" name="h_a2_1" value="Am Mittwoch, dem 12. März"><span class="letter">b)</span><span>Am Mittwoch, dem 12. März</span></label>
+                <label class="option"><input type="radio" name="h_a2_1" value="Am Freitag"><span class="letter">c)</span><span>Am Freitag</span></label>
+            </div>
+
+            <p class="q-text">2. Wann ist der Unterricht?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a2_2" value="Von 17:00 bis 19:00 Uhr"><span class="letter">a)</span><span>Von 17:00 bis 19:00 Uhr</span></label>
+                <label class="option"><input type="radio" name="h_a2_2" value="Von 18:00 bis 20:30 Uhr"><span class="letter">b)</span><span>Von 18:00 bis 20:30 Uhr</span></label>
+                <label class="option"><input type="radio" name="h_a2_2" value="Von 18:00 bis 19:30 Uhr"><span class="letter">c)</span><span>Von 18:00 bis 19:30 Uhr</span></label>
+            </div>
+
+            <p class="q-text">3. Was sollen die Teilnehmer am ersten Tag mitbringen?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_a2_3" value="Nur Geld"><span class="letter">a)</span><span>Nur Geld</span></label>
+                <label class="option"><input type="radio" name="h_a2_3" value="Ein Foto"><span class="letter">b)</span><span>Ein Foto</span></label>
+                <label class="option"><input type="radio" name="h_a2_3" value="Buch und Stift"><span class="letter">c)</span><span>Buch und Stift</span></label>
+            </div>
+        </div>
+
+        <!-- Hören B1 -->
+        <div class="section-badge">Hören – B1</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Sie hören ein Radiointerview über das Homeoffice. Was ist richtig? Kreuzen Sie an: a, b oder c.</div>
+            <audio controls preload="auto">
+                <source src="einstufung-hoeren-b1.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">1. Seit wann arbeitet Frau Klein von zu Hause?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b1_1" value="Seit einem Jahr"><span class="letter">a)</span><span>Seit einem Jahr</span></label>
+                <label class="option"><input type="radio" name="h_b1_1" value="Seit drei Jahren"><span class="letter">b)</span><span>Seit drei Jahren</span></label>
+                <label class="option"><input type="radio" name="h_b1_1" value="Seit fünf Jahren"><span class="letter">c)</span><span>Seit fünf Jahren</span></label>
+            </div>
+
+            <p class="q-text">2. Warum fährt Frau Klein zweimal pro Woche ins Büro?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b1_2" value="Weil sie ihre Kollegen vermisst"><span class="letter">a)</span><span>Weil sie ihre Kollegen vermisst</span></label>
+                <label class="option"><input type="radio" name="h_b1_2" value="Weil ihr Computer kaputt ist"><span class="letter">b)</span><span>Weil ihr Computer kaputt ist</span></label>
+                <label class="option"><input type="radio" name="h_b1_2" value="Weil ihr Chef das verlangt"><span class="letter">c)</span><span>Weil ihr Chef das verlangt</span></label>
+            </div>
+
+            <p class="q-text">3. Was empfiehlt Frau Klein?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b1_3" value="Den ganzen Tag arbeiten"><span class="letter">a)</span><span>Den ganzen Tag arbeiten</span></label>
+                <label class="option"><input type="radio" name="h_b1_3" value="Einen festen Arbeitsplatz und klare Pausen"><span class="letter">b)</span><span>Einen festen Arbeitsplatz und klare Pausen</span></label>
+                <label class="option"><input type="radio" name="h_b1_3" value="Nur über Video sprechen"><span class="letter">c)</span><span>Nur über Video sprechen</span></label>
+            </div>
+        </div>
+
+        <!-- Hören B2 -->
+        <div class="section-badge">Hören – B2</div>
+        <div class="question-card audio-card">
+            <div class="q-title">Sie hören eine Diskussion über künstliche Intelligenz im Alltag. Was ist richtig? Kreuzen Sie an: a, b oder c.</div>
+            <audio controls preload="auto">
+                <source src="einstufung-hoeren-b2.mp3" type="audio/mpeg">
+                Ihr Browser unterstützt das Audio-Element nicht.
+            </audio>
+
+            <p class="q-text">1. Warum ist Herr Wagner kritisch?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b2_1" value="Weil künstliche Intelligenz zu teuer ist"><span class="letter">a)</span><span>Weil künstliche Intelligenz zu teuer ist</span></label>
+                <label class="option"><input type="radio" name="h_b2_1" value="Weil Menschen wichtige Fähigkeiten verlieren könnten und die Verantwortung unklar ist"><span class="letter">b)</span><span>Weil Menschen wichtige Fähigkeiten verlieren könnten und die Verantwortung unklar ist</span></label>
+                <label class="option"><input type="radio" name="h_b2_1" value="Weil er keine Technik benutzt"><span class="letter">c)</span><span>Weil er keine Technik benutzt</span></label>
+            </div>
+
+            <p class="q-text">2. Was ist Frau Demirs Meinung?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b2_2" value="Künstliche Intelligenz sollte verboten werden"><span class="letter">a)</span><span>Künstliche Intelligenz sollte verboten werden</span></label>
+                <label class="option"><input type="radio" name="h_b2_2" value="Die Vorteile überwiegen, aber der Mensch muss die Kontrolle behalten"><span class="letter">b)</span><span>Die Vorteile überwiegen, aber der Mensch muss die Kontrolle behalten</span></label>
+                <label class="option"><input type="radio" name="h_b2_2" value="Regeln sind nicht nötig"><span class="letter">c)</span><span>Regeln sind nicht nötig</span></label>
+            </div>
+
+            <p class="q-text">3. Welches Beispiel für Vorteile nennt Frau Demir?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="h_b2_3" value="Die Medizin"><span class="letter">a)</span><span>Die Medizin</span></label>
+                <label class="option"><input type="radio" name="h_b2_3" value="Den Verkehr"><span class="letter">b)</span><span>Den Verkehr</span></label>
+                <label class="option"><input type="radio" name="h_b2_3" value="Die Schule"><span class="letter">c)</span><span>Die Schule</span></label>
+            </div>
+        </div>
+
+        <!-- ================= LESEN ================= -->
+        <div class="main-badge">Lesen</div>
+        <p class="main-intro">Sie lesen vier Texte: A1, A2, B1 und B2. Die Texte werden immer schwieriger. Kreuzen Sie die richtige Lösung an.</p>
+
+        <!-- Lesen A1 -->
+        <div class="section-badge">Lesen – A1</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie die Nachricht von Frau Sommer an ihre Nachbarn. Was ist richtig?</div>
+            <div class="reading-box">
+                <p>Liebe Nachbarn,</p>
+                <p>am Freitag feiere ich meinen Geburtstag. Die Party beginnt um 19 Uhr in meiner Wohnung im dritten Stock. Es gibt Musik und leckeres Essen. Sie sind herzlich eingeladen! Bitte kommen Sie.</p>
+                <p style="margin-bottom: 0;">Viele Grüße<br>Anna Sommer</p>
+            </div>
+
+            <p class="q-text">1. Die Party ist am Samstag.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a1_1" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l_a1_1" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">2. Wo ist die Party?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a1_2" value="Im Garten"><span class="letter">a)</span><span>Im Garten</span></label>
+                <label class="option"><input type="radio" name="l_a1_2" value="In der Wohnung von Frau Sommer"><span class="letter">b)</span><span>In der Wohnung von Frau Sommer</span></label>
+                <label class="option"><input type="radio" name="l_a1_2" value="Im Restaurant"><span class="letter">c)</span><span>Im Restaurant</span></label>
+            </div>
+
+            <p class="q-text">3. Die Party beginnt um …</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a1_3" value="17 Uhr"><span class="letter">a)</span><span>17 Uhr</span></label>
+                <label class="option"><input type="radio" name="l_a1_3" value="18 Uhr"><span class="letter">b)</span><span>18 Uhr</span></label>
+                <label class="option"><input type="radio" name="l_a1_3" value="19 Uhr"><span class="letter">c)</span><span>19 Uhr</span></label>
+            </div>
+
+            <p class="q-text">4. Die Nachbarn sind zur Party eingeladen.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a1_4" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l_a1_4" value="falsch"><span>falsch</span></label>
+            </div>
+        </div>
+
+        <!-- Lesen A2 -->
+        <div class="section-badge">Lesen – A2</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie die E-Mail von einem Hotel. Was ist richtig?</div>
+            <div class="reading-box">
+                <p>Sehr geehrte Frau Yilmaz,</p>
+                <p>vielen Dank für Ihre Reservierung. Ihr Zimmer ist vom 3. bis zum 5. Mai für Sie reserviert. Das Frühstück ist im Preis enthalten und wird von 7 bis 10 Uhr serviert. Unsere Rezeption ist bis 22 Uhr geöffnet. Wenn Sie später ankommen, rufen Sie uns bitte vorher an. Eine kostenlose Stornierung ist bis zwei Tage vor der Anreise möglich.</p>
+                <p style="margin-bottom: 0;">Wir freuen uns auf Sie!<br>Mit freundlichen Grüßen<br>Ihr Hotel Seeblick</p>
+            </div>
+
+            <p class="q-text">1. Frau Yilmaz bleibt zwei Nächte im Hotel.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a2_1" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l_a2_1" value="falsch"><span>falsch</span></label>
+            </div>
+
+            <p class="q-text">2. Das Frühstück …</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a2_2" value="kostet extra"><span class="letter">a)</span><span>kostet extra</span></label>
+                <label class="option"><input type="radio" name="l_a2_2" value="ist im Preis enthalten"><span class="letter">b)</span><span>ist im Preis enthalten</span></label>
+                <label class="option"><input type="radio" name="l_a2_2" value="gibt es nur am Sonntag"><span class="letter">c)</span><span>gibt es nur am Sonntag</span></label>
+            </div>
+
+            <p class="q-text">3. Was muss Frau Yilmaz tun, wenn sie nach 22 Uhr ankommt?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a2_3" value="Sie muss vorher anrufen"><span class="letter">a)</span><span>Sie muss vorher anrufen</span></label>
+                <label class="option"><input type="radio" name="l_a2_3" value="Sie muss vor dem Hotel warten"><span class="letter">b)</span><span>Sie muss vor dem Hotel warten</span></label>
+                <label class="option"><input type="radio" name="l_a2_3" value="Sie muss ein anderes Hotel suchen"><span class="letter">c)</span><span>Sie muss ein anderes Hotel suchen</span></label>
+            </div>
+
+            <p class="q-text">4. Frau Yilmaz kann die Reservierung bis zwei Tage vor der Anreise kostenlos stornieren.</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_a2_4" value="richtig"><span>richtig</span></label>
+                <label class="option"><input type="radio" name="l_a2_4" value="falsch"><span>falsch</span></label>
+            </div>
+        </div>
+
+        <!-- Lesen B1 -->
+        <div class="section-badge">Lesen – B1</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie den Zeitungsartikel über Repair-Cafés. Was ist richtig?</div>
+            <div class="reading-box">
+                <p>In vielen Städten entstehen sogenannte Repair-Cafés. Dort können Besucher ihre kaputten Geräte, zum Beispiel Toaster oder Fahrräder, gemeinsam mit ehrenamtlichen Helfern reparieren, statt sie wegzuwerfen. Obwohl die Reparatur manchmal lange dauert, sind die Besucher zufrieden, weil sie Geld sparen und etwas lernen.</p>
+                <p>Die Organisatorin des Cafés in Freiburg erklärt: „Viele Geräte sind nur ein bisschen kaputt. Man muss sie nicht gleich ersetzen." Trotzdem kommen nicht alle Besucher nur wegen der Reparatur: Viele genießen auch den Kaffee und die Gespräche mit anderen Menschen.</p>
+                <p style="margin-bottom: 0;">Inzwischen gibt es in Deutschland über tausend solcher Cafés, und ihre Zahl wächst weiter.</p>
+            </div>
+
+            <p class="q-text">1. Was machen die Besucher im Repair-Café?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b1_1" value="Sie kaufen neue Geräte"><span class="letter">a)</span><span>Sie kaufen neue Geräte</span></label>
+                <label class="option"><input type="radio" name="l_b1_1" value="Sie reparieren kaputte Geräte mit Hilfe von Freiwilligen"><span class="letter">b)</span><span>Sie reparieren kaputte Geräte mit Hilfe von Freiwilligen</span></label>
+                <label class="option"><input type="radio" name="l_b1_1" value="Sie verkaufen alte Fahrräder"><span class="letter">c)</span><span>Sie verkaufen alte Fahrräder</span></label>
+            </div>
+
+            <p class="q-text">2. „Obwohl die Reparatur manchmal lange dauert, sind die Besucher zufrieden." Dieser Satz bedeutet:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b1_2" value="Die Reparatur dauert lange, aber die Besucher sind trotzdem zufrieden"><span class="letter">a)</span><span>Die Reparatur dauert lange, aber die Besucher sind trotzdem zufrieden</span></label>
+                <label class="option"><input type="radio" name="l_b1_2" value="Die Besucher sind zufrieden, weil die Reparatur lange dauert"><span class="letter">b)</span><span>Die Besucher sind zufrieden, weil die Reparatur lange dauert</span></label>
+                <label class="option"><input type="radio" name="l_b1_2" value="Die Reparatur dauert nie lange"><span class="letter">c)</span><span>Die Reparatur dauert nie lange</span></label>
+            </div>
+
+            <p class="q-text">3. Warum kommen manche Besucher ins Café?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b1_3" value="Nur um Geräte zu reparieren"><span class="letter">a)</span><span>Nur um Geräte zu reparieren</span></label>
+                <label class="option"><input type="radio" name="l_b1_3" value="Auch um Kaffee zu trinken und sich zu unterhalten"><span class="letter">b)</span><span>Auch um Kaffee zu trinken und sich zu unterhalten</span></label>
+                <label class="option"><input type="radio" name="l_b1_3" value="Um Geld zu verdienen"><span class="letter">c)</span><span>Um Geld zu verdienen</span></label>
+            </div>
+
+            <p class="q-text">4. Wie viele Repair-Cafés gibt es in Deutschland?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b1_4" value="Ungefähr hundert"><span class="letter">a)</span><span>Ungefähr hundert</span></label>
+                <label class="option"><input type="radio" name="l_b1_4" value="Über tausend"><span class="letter">b)</span><span>Über tausend</span></label>
+                <label class="option"><input type="radio" name="l_b1_4" value="Genau fünfzig"><span class="letter">c)</span><span>Genau fünfzig</span></label>
+            </div>
+        </div>
+
+        <!-- Lesen B2 -->
+        <div class="section-badge">Lesen – B2</div>
+        <div class="question-card">
+            <div class="q-title">Lesen Sie den Kommentar über autofreie Innenstädte. Was ist richtig?</div>
+            <div class="reading-box">
+                <p>Immer mehr Städte diskutieren darüber, ihre Innenstädte für Autos zu sperren. Befürworter argumentieren, dass dadurch die Luft sauberer und die Straßen sicherer würden. Außerdem könnten Geschäfte von mehr Fußgängern profitieren.</p>
+                <p>Kritiker wenden jedoch ein, dass viele Menschen auf ihr Auto angewiesen seien, etwa weil sie außerhalb der Stadt wohnen und der öffentliche Nahverkehr schlecht ausgebaut ist. Würde man die Innenstadt komplett sperren, müssten außerdem Lieferdienste und Handwerker Ausnahmen erhalten, was die Umsetzung erschwert.</p>
+                <p style="margin-bottom: 0;">Letztlich wird der Erfolg solcher Maßnahmen davon abhängen, ob attraktive Alternativen geschaffen werden. Nur wenn Busse und Bahnen zuverlässig fahren, werden die Bürger bereit sein, auf das Auto zu verzichten.</p>
+            </div>
+
+            <p class="q-text">1. Was erhoffen sich die Befürworter?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b2_1" value="Mehr Parkplätze in der Innenstadt"><span class="letter">a)</span><span>Mehr Parkplätze in der Innenstadt</span></label>
+                <label class="option"><input type="radio" name="l_b2_1" value="Sauberere Luft und sicherere Straßen"><span class="letter">b)</span><span>Sauberere Luft und sicherere Straßen</span></label>
+                <label class="option"><input type="radio" name="l_b2_1" value="Schnellere Autos"><span class="letter">c)</span><span>Schnellere Autos</span></label>
+            </div>
+
+            <p class="q-text">2. „Würde man die Innenstadt komplett sperren, müssten Lieferdienste Ausnahmen erhalten." Dieser Satz drückt aus:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b2_2" value="eine Tatsache in der Vergangenheit"><span class="letter">a)</span><span>eine Tatsache in der Vergangenheit</span></label>
+                <label class="option"><input type="radio" name="l_b2_2" value="eine hypothetische Bedingung und ihre Folge"><span class="letter">b)</span><span>eine hypothetische Bedingung und ihre Folge</span></label>
+                <label class="option"><input type="radio" name="l_b2_2" value="einen Befehl"><span class="letter">c)</span><span>einen Befehl</span></label>
+            </div>
+
+            <p class="q-text">3. „… ob attraktive Alternativen geschaffen werden." Dieser Satzteil bedeutet:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b2_3" value="Die Bürger schaffen selbst Alternativen"><span class="letter">a)</span><span>Die Bürger schaffen selbst Alternativen</span></label>
+                <label class="option"><input type="radio" name="l_b2_3" value="Jemand muss Alternativen schaffen"><span class="letter">b)</span><span>Jemand muss Alternativen schaffen</span></label>
+                <label class="option"><input type="radio" name="l_b2_3" value="Die Alternativen sind schon fertig"><span class="letter">c)</span><span>Die Alternativen sind schon fertig</span></label>
+            </div>
+
+            <p class="q-text">4. Wovon hängt der Erfolg der Maßnahmen laut Text ab?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="l_b2_4" value="Von den Kosten für die Stadt"><span class="letter">a)</span><span>Von den Kosten für die Stadt</span></label>
+                <label class="option"><input type="radio" name="l_b2_4" value="Von guten Alternativen wie Bussen und Bahnen"><span class="letter">b)</span><span>Von guten Alternativen wie Bussen und Bahnen</span></label>
+                <label class="option"><input type="radio" name="l_b2_4" value="Vom Wetter"><span class="letter">c)</span><span>Vom Wetter</span></label>
+            </div>
+        </div>
+
+        <!-- ================= SCHREIBEN ================= -->
+        <div class="main-badge">Schreiben</div>
+        <p class="main-intro">Sie schreiben zwei Texte. Teil 1 ist leichter (A2), Teil 2 ist schwieriger (B1/B2). Schreiben Sie so viel, wie Sie können.</p>
+
+        <!-- Schreiben Teil 1 -->
+        <div class="section-badge">Schreiben – Teil 1 (A2)</div>
+        <div class="question-card">
+            <div class="q-title">Sie sind in eine neue Stadt gezogen. Schreiben Sie eine E-Mail an Ihren Freund / Ihre Freundin (ca. 50–70 Wörter). Schreiben Sie etwas zu allen drei Punkten:</div>
+            <ul class="prompt-list">
+                <li>Wo wohnen Sie jetzt?</li>
+                <li>Wie gefällt Ihnen die neue Stadt und Ihre Wohnung?</li>
+                <li>Laden Sie Ihren Freund / Ihre Freundin zu einem Besuch ein.</li>
+            </ul>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="schreiben1">Ihre E-Mail</label>
+                <textarea id="schreiben1" placeholder="Liebe / Lieber ...,"></textarea>
+            </div>
+        </div>
+
+        <!-- Schreiben Teil 2 -->
+        <div class="section-badge">Schreiben – Teil 2 (B1/B2)</div>
+        <div class="question-card">
+            <div class="q-title">Immer mehr Menschen arbeiten von zu Hause (Homeoffice). Schreiben Sie einen Text mit Ihrer Meinung (ca. 120–150 Wörter). Schreiben Sie etwas zu allen drei Punkten:</div>
+            <ul class="prompt-list">
+                <li>Welche Vorteile hat das Homeoffice?</li>
+                <li>Welche Nachteile gibt es?</li>
+                <li>Wie ist Ihre eigene Meinung? Begründen Sie Ihre Meinung.</li>
+            </ul>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="schreiben2">Ihr Text</label>
+                <textarea id="schreiben2" placeholder="Heutzutage arbeiten viele Menschen von zu Hause. Meiner Meinung nach ..."></textarea>
+            </div>
+        </div>
+
+        <!-- ================= SPRECHEN ================= -->
+        <div class="main-badge">Sprechen</div>
+        <p class="main-intro">Sprechen Sie zu allen drei Teilen. Die Teile werden immer schwieriger: Teil 1 ist A1/A2, Teil 2 ist B1 und Teil 3 ist B2. Jeder Teil hat eine <strong>eigene Aufnahme</strong>: Drücken Sie unter jedem Teil auf „Aufnahme starten“, sprechen Sie, und drücken Sie dann auf „Aufnahme stoppen“. Sprechen Sie langsam und deutlich.</p>
+
+        <div class="section-badge">Sprechen – Teil 1 (A1/A2)</div>
+        <div class="question-card">
+            <div class="q-title">Stellen Sie sich vor und sprechen Sie über Ihren Alltag:</div>
+            <ul class="prompt-list">
+                <li>Name, Alter und Wohnort</li>
+                <li>Beruf oder Studium</li>
+                <li>Familie</li>
+                <li>Wie sieht Ihr normaler Tag aus?</li>
+                <li>Hobbys und Freizeit</li>
+            </ul>
+            <button type="button" id="recordBtn1" class="btn btn-record" onclick="toggleRecording(1)">Aufnahme starten (Teil 1)</button>
+            <div id="recordStatus1" class="record-status">Keine Aufnahme für Teil 1 gestartet.</div>
+            <audio id="recordedAudio1" controls style="display: none; margin-top: 12px;"></audio>
+        </div>
+
+        <div class="section-badge">Sprechen – Teil 2 (B1)</div>
+        <div class="question-card">
+            <div class="q-title">Wählen Sie ein Thema. Beschreiben Sie Ihre Erfahrungen und sagen Sie Ihre Meinung dazu.</div>
+            <div class="topic-cards">
+                <div class="topic-card"><span class="topic">Thema: Reisen</span><br>Wohin reisen Sie gern?<br>Mit wem?<br>Hotel oder Camping?<br>Was ist Ihnen wichtig?</div>
+                <div class="topic-card"><span class="topic">Thema: Gesundheit</span><br>Sport?<br>Ernährung?<br>Schlaf?<br>Was tun Sie für Ihre Gesundheit?</div>
+                <div class="topic-card"><span class="topic">Thema: Lernen mit dem Handy</span><br>Apps?<br>Videos?<br>Wie oft?<br>Welche Vorteile und Nachteile?</div>
+            </div>
+            <button type="button" id="recordBtn2" class="btn btn-record" onclick="toggleRecording(2)">Aufnahme starten (Teil 2)</button>
+            <div id="recordStatus2" class="record-status">Keine Aufnahme für Teil 2 gestartet.</div>
+            <audio id="recordedAudio2" controls style="display: none; margin-top: 12px;"></audio>
+        </div>
+
+        <div class="section-badge">Sprechen – Teil 3 (B2)</div>
+        <div class="question-card">
+            <div class="q-title">Diskutieren Sie die folgende Frage:</div>
+            <p style="margin: 8px 0 0 0; font-size: 15.5px; line-height: 1.6;"><strong>Sollten Kinder schon in der Grundschule ein eigenes Smartphone haben?</strong></p>
+            <ul class="prompt-list">
+                <li>Nennen Sie Vorteile.</li>
+                <li>Nennen Sie Nachteile.</li>
+                <li>Sagen Sie Ihre eigene Meinung und begründen Sie sie.</li>
+            </ul>
+            <button type="button" id="recordBtn3" class="btn btn-record" onclick="toggleRecording(3)">Aufnahme starten (Teil 3)</button>
+            <div id="recordStatus3" class="record-status">Keine Aufnahme für Teil 3 gestartet.</div>
+            <audio id="recordedAudio3" controls style="display: none; margin-top: 12px;"></audio>
+        </div>
+
+        <div class="exam-footer-note">
+            <div class="viel-erfolg">Viel Erfolg</div>
+            <div class="teacher-info">Herr Ahmed Nady | 📱 WhatsApp: 01003248685</div>
+        </div>
+
+        <div id="submitError" class="submit-error"></div>
+
+        <button type="button" class="btn" id="submitBtn" onclick="submitExam()">Test absenden</button>
+    </div>
+
+    <!-- Ergebnisseite -->
+    <div id="step-done" class="step">
+        <div class="brand-header">
+            <img src="logo.png" alt="German Capsules Logo" class="brand-logo-banner">
+            <h2>German Capsules – Herr Ahmed Nady</h2>
+        </div>
+        <div class="thank-you-box">
+            <h3>Vielen Dank für Ihre Teilnahme!</h3>
+            <p>Ihre Antworten wurden erfolgreich übermittelt und werden ausgewertet.</p>
+        </div>
+        <div id="resultsPanel" class="results-panel">
+            <h3>Dein Ergebnis</h3>
+            <p class="level-label">Dein geschätztes Niveau:</p>
+            <p id="levelLine" class="level-result"></p>
+            <p id="scoreLine" class="results-score"></p>
+            <div id="partsLine" class="results-parts"></div>
+            <p class="results-note">Schreiben und Sprechen werden von Herrn Ahmed Nady persönlich ausgewertet. Dein endgültiges Niveau wird nach der Auswertung bestätigt – du bekommst es bald per E-Mail.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHgAA8PHc-P-z8MBf0pKu_CVjIK9AZepl-VTpsdResP2s3dIPQcqDtN4itREwCaLu5GQ/exec";
+
+    // Automatisch ausgewertete Aufgaben: Hören (12) + Lesen (16) = 28 Punkte.
+    // Jeder Niveau-Block (A1/A2/B1/B2) hat 7 Aufgaben (3 Hören + 4 Lesen)
+    // und gilt ab 5 von 7 richtigen Antworten als bestanden.
+    const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
+    const BLOCK_PASS_SCORE = 5;
+    const ANSWER_KEY = {
+        // Hören A1 – Im Café (a/b/c)
+        h_a1_1: { section: "Hören", level: "A1", label: "Hören A1, Aufgabe 1 (Was trinkt Jonas?)", correct: "Einen Kaffee mit Milch" },
+        h_a1_2: { section: "Hören", level: "A1", label: "Hören A1, Aufgabe 2 (Was essen sie im Café?)", correct: "Apfelkuchen" },
+        h_a1_3: { section: "Hören", level: "A1", label: "Hören A1, Aufgabe 3 (Wann in den Park?)", correct: "Um drei Uhr" },
+        // Hören A2 – Nachricht von der Sprachschule (a/b/c)
+        h_a2_1: { section: "Hören", level: "A2", label: "Hören A2, Aufgabe 1 (Kursbeginn)", correct: "Am Mittwoch, dem 12. März" },
+        h_a2_2: { section: "Hören", level: "A2", label: "Hören A2, Aufgabe 2 (Unterrichtszeit)", correct: "Von 18:00 bis 20:30 Uhr" },
+        h_a2_3: { section: "Hören", level: "A2", label: "Hören A2, Aufgabe 3 (Mitbringen am ersten Tag)", correct: "Buch und Stift" },
+        // Hören B1 – Radiointerview Homeoffice (a/b/c)
+        h_b1_1: { section: "Hören", level: "B1", label: "Hören B1, Aufgabe 1 (Seit wann Homeoffice?)", correct: "Seit drei Jahren" },
+        h_b1_2: { section: "Hören", level: "B1", label: "Hören B1, Aufgabe 2 (Warum ins Büro?)", correct: "Weil sie ihre Kollegen vermisst" },
+        h_b1_3: { section: "Hören", level: "B1", label: "Hören B1, Aufgabe 3 (Empfehlung)", correct: "Einen festen Arbeitsplatz und klare Pausen" },
+        // Hören B2 – Diskussion künstliche Intelligenz (a/b/c)
+        h_b2_1: { section: "Hören", level: "B2", label: "Hören B2, Aufgabe 1 (Warum ist Herr Wagner kritisch?)", correct: "Weil Menschen wichtige Fähigkeiten verlieren könnten und die Verantwortung unklar ist" },
+        h_b2_2: { section: "Hören", level: "B2", label: "Hören B2, Aufgabe 2 (Meinung von Frau Demir)", correct: "Die Vorteile überwiegen, aber der Mensch muss die Kontrolle behalten" },
+        h_b2_3: { section: "Hören", level: "B2", label: "Hören B2, Aufgabe 3 (Beispiel für Vorteile)", correct: "Die Medizin" },
+        // Lesen A1 – Nachricht von Frau Sommer
+        l_a1_1: { section: "Lesen", level: "A1", label: "Lesen A1, Aufgabe 1 (Party am Samstag)", correct: "falsch" },
+        l_a1_2: { section: "Lesen", level: "A1", label: "Lesen A1, Aufgabe 2 (Wo ist die Party?)", correct: "In der Wohnung von Frau Sommer" },
+        l_a1_3: { section: "Lesen", level: "A1", label: "Lesen A1, Aufgabe 3 (Partybeginn)", correct: "19 Uhr" },
+        l_a1_4: { section: "Lesen", level: "A1", label: "Lesen A1, Aufgabe 4 (Nachbarn eingeladen)", correct: "richtig" },
+        // Lesen A2 – E-Mail vom Hotel
+        l_a2_1: { section: "Lesen", level: "A2", label: "Lesen A2, Aufgabe 1 (Zwei Nächte im Hotel)", correct: "richtig" },
+        l_a2_2: { section: "Lesen", level: "A2", label: "Lesen A2, Aufgabe 2 (Frühstück im Preis)", correct: "ist im Preis enthalten" },
+        l_a2_3: { section: "Lesen", level: "A2", label: "Lesen A2, Aufgabe 3 (Ankunft nach 22 Uhr)", correct: "Sie muss vorher anrufen" },
+        l_a2_4: { section: "Lesen", level: "A2", label: "Lesen A2, Aufgabe 4 (Kostenlose Stornierung)", correct: "richtig" },
+        // Lesen B1 – Artikel über Repair-Cafés
+        l_b1_1: { section: "Lesen", level: "B1", label: "Lesen B1, Aufgabe 1 (Was machen die Besucher?)", correct: "Sie reparieren kaputte Geräte mit Hilfe von Freiwilligen" },
+        l_b1_2: { section: "Lesen", level: "B1", label: "Lesen B1, Aufgabe 2 (Bedeutung von obwohl)", correct: "Die Reparatur dauert lange, aber die Besucher sind trotzdem zufrieden" },
+        l_b1_3: { section: "Lesen", level: "B1", label: "Lesen B1, Aufgabe 3 (Warum kommen manche Besucher?)", correct: "Auch um Kaffee zu trinken und sich zu unterhalten" },
+        l_b1_4: { section: "Lesen", level: "B1", label: "Lesen B1, Aufgabe 4 (Anzahl der Repair-Cafés)", correct: "Über tausend" },
+        // Lesen B2 – Kommentar autofreie Innenstädte
+        l_b2_1: { section: "Lesen", level: "B2", label: "Lesen B2, Aufgabe 1 (Hoffnung der Befürworter)", correct: "Sauberere Luft und sicherere Straßen" },
+        l_b2_2: { section: "Lesen", level: "B2", label: "Lesen B2, Aufgabe 2 (Konjunktiv II: hypothetische Bedingung)", correct: "eine hypothetische Bedingung und ihre Folge" },
+        l_b2_3: { section: "Lesen", level: "B2", label: "Lesen B2, Aufgabe 3 (Passiv: geschaffen werden)", correct: "Jemand muss Alternativen schaffen" },
+        l_b2_4: { section: "Lesen", level: "B2", label: "Lesen B2, Aufgabe 4 (Erfolg der Maßnahmen)", correct: "Von guten Alternativen wie Bussen und Bahnen" }
+    };
+
+    function isCorrectAnswer(item, value) {
+        const raw = String(value == null ? "" : value).trim();
+        if (!raw) return false;
+        return raw === item.correct;
+    }
+
+    function gradeAnswers(answers) {
+        const parts = {};
+        const blocks = {};
+        LEVEL_ORDER.forEach((level) => { blocks[level] = { score: 0, total: 0 }; });
+        const unanswered = [];
+        let score = 0;
+        const ids = Object.keys(ANSWER_KEY);
+        ids.forEach((id) => {
+            const item = ANSWER_KEY[id];
+            if (!parts[item.section]) parts[item.section] = { score: 0, total: 0 };
+            parts[item.section].total++;
+            blocks[item.level].total++;
+            const value = answers ? answers[id] : "";
+            if (!String(value == null ? "" : value).trim()) unanswered.push(id);
+            if (isCorrectAnswer(item, value)) {
+                score++;
+                parts[item.section].score++;
+                blocks[item.level].score++;
+            }
+        });
+        const total = ids.length;
+        return {
+            score: score,
+            total: total,
+            percentage: total ? Math.round((score / total) * 100) : 0,
+            parts: parts,
+            blocks: blocks,
+            unanswered: unanswered
+        };
+    }
+
+    // Niveau-Schätzung: Ein Block gilt ab 5/7 als bestanden. Das geschätzte
+    // Niveau ist das höchste bestandene Niveau, bei dem auch alle niedrigeren
+    // Blöcke bestanden sind. Besteht ein höherer Block, aber ein niedrigerer
+    // nicht, stoppt die Schätzung an der Lücke (inkonsistent = true).
+    function estimateLevel(blocks) {
+        const passed = LEVEL_ORDER.map((level) => blocks[level].score >= BLOCK_PASS_SCORE);
+        let estimate = "unter A1";
+        for (let i = 0; i < LEVEL_ORDER.length; i++) {
+            if (!passed[i]) break;
+            estimate = LEVEL_ORDER[i];
+        }
+        if (passed.every(Boolean)) estimate = "B2 oder höher";
+        let inconsistent = false;
+        for (let i = 0; i < LEVEL_ORDER.length; i++) {
+            for (let j = i + 1; j < LEVEL_ORDER.length; j++) {
+                if (!passed[i] && passed[j]) inconsistent = true;
+            }
+        }
+        return { estimate: estimate, passed: passed, inconsistent: inconsistent };
+    }
+
+    function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
+    }
+
+    // Sprechen: Jeder der drei Teile hat eine eigene Aufnahme.
+    const SPRECHEN_TEILE = [
+        { name: "Teil 1 (Sich vorstellen und Alltag, A1/A2)" },
+        { name: "Teil 2 (Thema beschreiben und Meinung sagen, B1)" },
+        { name: "Teil 3 (Vor- und Nachteile diskutieren, B2)" }
+    ];
+    const sprechenState = SPRECHEN_TEILE.map(() => ({
+        mediaRecorder: null,
+        chunks: [],
+        blob: null,
+        seconds: 0,
+        timer: null,
+        startTime: 0,
+        stream: null
+    }));
+    let activeRecording = -1; // Index des Teils, der gerade aufnimmt (-1 = keiner)
+    let recordingStarting = false;
+
+    function formatDuration(totalSeconds) {
+        const s = Math.max(0, Math.round(totalSeconds));
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function hasAnyRecording() {
+        return sprechenState.some((state) => !!state.blob);
+    }
+
+    function startExam() {
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        if (!name) {
+            alert("Bitte füllen Sie Ihren Namen aus.");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            alert("Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@example.com).");
+            return;
+        }
+        document.getElementById("step-intro").classList.remove("active");
+        document.getElementById("step-intro").style.display = "none";
+        document.getElementById("step-exam").classList.add("active");
+        document.getElementById("step-exam").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    async function toggleRecording(teil) {
+        const teilIndex = teil - 1;
+        const state = sprechenState[teilIndex];
+        const btn = document.getElementById("recordBtn" + teil);
+        const status = document.getElementById("recordStatus" + teil);
+        const player = document.getElementById("recordedAudio" + teil);
+
+        if (activeRecording === teilIndex) {
+            // Diesen Teil stoppen; onstop speichert die Aufnahme.
+            state.mediaRecorder.stop();
+            btn.textContent = "Neu aufnehmen (Teil " + teil + ")";
+            btn.classList.remove("recording");
+            status.textContent = "Aufnahme wird gespeichert...";
+            return;
+        }
+        if (recordingStarting) return;
+
+        // Nur ein Mikrofon gleichzeitig: laufende Aufnahme eines anderen Teils
+        // zuerst stoppen und warten, bis sie gespeichert ist.
+        if (activeRecording !== -1) {
+            const otherIndex = activeRecording;
+            const other = sprechenState[otherIndex];
+            const otherBtn = document.getElementById("recordBtn" + (otherIndex + 1));
+            otherBtn.textContent = "Neu aufnehmen (Teil " + (otherIndex + 1) + ")";
+            otherBtn.classList.remove("recording");
+            document.getElementById("recordStatus" + (otherIndex + 1)).textContent = "Aufnahme wird gespeichert...";
+            await new Promise((resolve) => {
+                const prevOnStop = other.mediaRecorder.onstop;
+                other.mediaRecorder.onstop = (event) => {
+                    if (prevOnStop) prevOnStop(event);
+                    resolve();
+                };
+                other.mediaRecorder.stop();
+            });
+        }
+
+        recordingStarting = true;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            state.stream = stream;
+            state.chunks = [];
+            const recorder = new MediaRecorder(stream);
+            state.mediaRecorder = recorder;
+
+            recorder.ondataavailable = (event) => {
+                if (event.data && event.data.size > 0) state.chunks.push(event.data);
+            };
+
+            recorder.onstop = () => {
+                const mimeType = recorder.mimeType || "audio/webm";
+                state.blob = new Blob(state.chunks, { type: mimeType });
+                player.src = URL.createObjectURL(state.blob);
+                player.style.display = "block";
+                stream.getTracks().forEach((track) => track.stop());
+                if (state.timer) { clearInterval(state.timer); state.timer = null; }
+                state.seconds = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+                status.textContent = "Aufnahme für Teil " + teil + " gespeichert (" + formatDuration(state.seconds) + "). Sie können sie anhören oder neu aufnehmen.";
+                if (activeRecording === teilIndex) activeRecording = -1;
+            };
+
+            recorder.start();
+            activeRecording = teilIndex;
+            state.startTime = Date.now();
+            btn.textContent = "Aufnahme stoppen (Teil " + teil + ")";
+            btn.classList.add("recording");
+            status.textContent = "Aufnahme für Teil " + teil + " läuft... (0:00)";
+            state.timer = setInterval(() => {
+                const seconds = Math.floor((Date.now() - state.startTime) / 1000);
+                status.textContent = "Aufnahme für Teil " + teil + " läuft... (" + formatDuration(seconds) + ")";
+            }, 1000);
+        } catch (err) {
+            alert("Mikrofonzugriff nicht möglich. Bitte erlauben Sie den Zugriff im Browser.");
+        } finally {
+            recordingStarting = false;
+        }
+    }
+
+    // Alle aufgenommenen Sprechen-Teile zu einer WAV-Datei zusammenführen
+    // (Mono, 16 kHz, ca. 0,7 Sekunden Stille zwischen den Teilen), damit das
+    // bestehende Apps Script weiterhin nur eine Audiodatei bekommt.
+    async function mergeSprechenRecordings() {
+        const recorded = sprechenState.filter((state) => state.blob);
+        if (recorded.length === 0) return null;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            const targetRate = 16000;
+            const silenceSamples = Math.round(0.7 * targetRate);
+            const parts = [];
+            for (const state of recorded) {
+                const arrayBuffer = await state.blob.arrayBuffer();
+                const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+                parts.push(resampleToMono16k(audioBuffer, targetRate));
+            }
+            if (ctx.close) ctx.close();
+            let totalLength = 0;
+            parts.forEach((part, i) => {
+                totalLength += part.length + (i > 0 ? silenceSamples : 0);
+            });
+            const merged = new Float32Array(totalLength);
+            let offset = 0;
+            parts.forEach((part, i) => {
+                if (i > 0) offset += silenceSamples;
+                merged.set(part, offset);
+                offset += part.length;
+            });
+            return encodeWavPcm16(merged, targetRate);
+        } catch (err) {
+            // Fallback: erste Aufnahme im Originalformat senden, damit kein Audio verloren geht.
+            return recorded[0].blob;
+        }
+    }
+
+    function resampleToMono16k(audioBuffer, targetRate) {
+        const channels = audioBuffer.numberOfChannels;
+        const sourceRate = audioBuffer.sampleRate;
+        const sourceLength = audioBuffer.length;
+        const targetLength = Math.max(1, Math.round(sourceLength * targetRate / sourceRate));
+        const channelData = [];
+        for (let c = 0; c < channels; c++) channelData.push(audioBuffer.getChannelData(c));
+        const out = new Float32Array(targetLength);
+        for (let i = 0; i < targetLength; i++) {
+            const pos = i * sourceRate / targetRate;
+            const idx = Math.floor(pos);
+            const frac = pos - idx;
+            let sample = 0;
+            for (let c = 0; c < channels; c++) {
+                const data = channelData[c];
+                const a = data[Math.min(idx, sourceLength - 1)];
+                const b = data[Math.min(idx + 1, sourceLength - 1)];
+                sample += a + (b - a) * frac;
+            }
+            out[i] = sample / channels;
+        }
+        return out;
+    }
+
+    function encodeWavPcm16(samples, sampleRate) {
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+        const writeString = (offset, text) => {
+            for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+        };
+        writeString(0, "RIFF");
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeString(8, "WAVE");
+        writeString(12, "fmt ");
+        view.setUint32(16, 16, true);             // fmt-Chunk-Größe
+        view.setUint16(20, 1, true);              // PCM
+        view.setUint16(22, 1, true);              // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true); // Byte-Rate
+        view.setUint16(32, 2, true);              // Block-Align
+        view.setUint16(34, 16, true);             // Bits pro Sample
+        writeString(36, "data");
+        view.setUint32(40, samples.length * 2, true);
+        for (let i = 0; i < samples.length; i++) {
+            const clamped = Math.max(-1, Math.min(1, samples[i]));
+            view.setInt16(44 + i * 2, Math.round(clamped * 32767), true);
+        }
+        return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    function collectAnswers() {
+        const answers = {};
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            const radio = document.querySelector('input[name="' + id + '"]:checked');
+            answers[id] = radio ? radio.value : "";
+        });
+        return answers;
+    }
+
+    function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = reader.result || "";
+                resolve(dataUrl.indexOf(",") !== -1 ? dataUrl.split(",")[1] : "");
+            };
+            reader.onerror = () => reject(new Error("Audio konnte nicht gelesen werden."));
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    async function submitExam() {
+        const submitBtn = document.getElementById("submitBtn");
+        const errorBox = document.getElementById("submitError");
+
+        if (activeRecording !== -1) {
+            alert("Die Aufnahme für Teil " + (activeRecording + 1) + " läuft noch. Bitte stoppen Sie zuerst die Aufnahme und senden Sie den Test dann ab.");
+            document.getElementById("recordBtn" + (activeRecording + 1)).scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        if (!name || !isValidEmail(email)) {
+            alert("Bitte prüfen Sie Ihren Namen und Ihre E-Mail-Adresse.");
+            return;
+        }
+
+        const answers = collectAnswers();
+        const grading = gradeAnswers(answers);
+        const placement = estimateLevel(grading.blocks);
+
+        const missingSprechen = SPRECHEN_TEILE
+            .filter((teil, i) => !sprechenState[i].blob)
+            .map((teil) => "Sprechen " + teil.name);
+        if (grading.unanswered.length > 0 || missingSprechen.length > 0) {
+            let warning = "";
+            if (grading.unanswered.length > 0) {
+                warning += "Sie haben " + grading.unanswered.length + " von " + grading.total +
+                    " automatisch ausgewerteten Aufgaben nicht beantwortet.\n";
+            }
+            if (missingSprechen.length > 0) {
+                warning += "Keine Aufnahme bei: " + missingSprechen.join(", ") + ".\n";
+            }
+            const proceed = confirm(warning + "\nMöchten Sie den Test trotzdem absenden?");
+            if (!proceed) return;
+        }
+
+        const responses = { Exam: "Einstufungstest A1-B2" };
+        responses["Geschätztes Niveau (automatisch, Hören+Lesen)"] = placement.estimate +
+            (placement.inconsistent
+                ? " (Achtung: Ein höherer Block ist bestanden, ein niedrigerer nicht – bitte bei der Auswertung prüfen.)"
+                : "");
+        LEVEL_ORDER.forEach((level, i) => {
+            const block = grading.blocks[level];
+            responses["Niveau-Block " + level] = block.score + "/" + block.total +
+                (placement.passed[i] ? " (bestanden)" : " (nicht bestanden)");
+        });
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            responses[ANSWER_KEY[id].label] = answers[id] ? answers[id] : "keine Antwort";
+        });
+        SPRECHEN_TEILE.forEach((teil, i) => {
+            const state = sprechenState[i];
+            responses["Sprechen " + teil.name] = state.blob
+                ? "Aufnahme ja (" + formatDuration(state.seconds) + ")"
+                : "keine Aufnahme";
+        });
+
+        // Für die Lehrer-E-Mail: falsche Antworten markieren (werden rot
+        // dargestellt) und die richtige Lösung mitschicken.
+        const wrongKeys = [];
+        const correctAnswers = {};
+        Object.keys(ANSWER_KEY).forEach((id) => {
+            const item = ANSWER_KEY[id];
+            if (!isCorrectAnswer(item, answers[id])) {
+                wrongKeys.push(item.label);
+                correctAnswers[item.label] = item.correct;
+            }
+        });
+        const sectionScores = {
+            hoeren: grading.parts["Hören"] ? grading.parts["Hören"].score + "/" + grading.parts["Hören"].total : "",
+            lesen: grading.parts["Lesen"] ? grading.parts["Lesen"].score + "/" + grading.parts["Lesen"].total : ""
+        };
+
+        const schreiben1 = document.getElementById("schreiben1").value.trim();
+        const schreiben2 = document.getElementById("schreiben2").value.trim();
+        const freeWriting =
+            "Schreiben Teil 1 (E-Mail, A2):\n" + (schreiben1 || "(leer)") +
+            "\n\n---\n\n" +
+            "Schreiben Teil 2 (Meinungstext, B1/B2):\n" + (schreiben2 || "(leer)");
+
+        const payload = {
+            name: name,
+            email: email,
+            dropdownScore: grading.score,
+            totalDropdown: grading.total,
+            percentage: grading.percentage,
+            sectionScores: sectionScores,
+            wrongKeys: wrongKeys,
+            correctAnswers: correctAnswers,
+            responses: responses,
+            freeWriting: freeWriting,
+            hasRecordedAudio: hasAnyRecording()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Wird gesendet...";
+        errorBox.style.display = "none";
+        errorBox.textContent = "";
+
+        try {
+            const mergedAudio = await mergeSprechenRecordings();
+            if (mergedAudio) {
+                payload.audioBase64 = await blobToBase64(mergedAudio);
+                payload.audioMime = mergedAudio.type || "audio/wav";
+                const ext = payload.audioMime.indexOf("wav") !== -1 ? "wav"
+                    : (payload.audioMime.indexOf("mp4") !== -1 ? "mp4" : "webm");
+                const safeName = name.replace(/[^a-zA-Z0-9_-]/g, "_") || "student";
+                payload.audioFilename = "sprechen-einstufungstest-" + safeName + "." + ext;
+            }
+
+            // text/plain vermeidet einen CORS-Preflight; das Apps Script liest den JSON-Text
+            // aus e.postData.contents. Die Antwort ist "opaque" (no-cors): Das Promise
+            // erfüllt sich nur, wenn die Anfrage den Server erreicht hat, und schlägt
+            // bei Netzwerkfehlern fehl – erst dann zeigen wir den Erfolg an.
+            await fetch(APPS_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+        } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Erneut absenden";
+            errorBox.innerHTML = "<strong>Das Absenden ist fehlgeschlagen.</strong> Ihre Antworten sind noch da und wurden nicht gelöscht. Bitte prüfen Sie Ihre Internetverbindung und klicken Sie auf „Erneut absenden“.";
+            errorBox.style.display = "block";
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        document.getElementById("levelLine").textContent = placement.estimate;
+        document.getElementById("scoreLine").textContent =
+            grading.score + " von " + grading.total + " Punkten (" + grading.percentage + " %)";
+        const partLines = [
+            "Hören: " + grading.parts["Hören"].score + " / " + grading.parts["Hören"].total,
+            "Lesen: " + grading.parts["Lesen"].score + " / " + grading.parts["Lesen"].total
+        ];
+        LEVEL_ORDER.forEach((level) => {
+            const block = grading.blocks[level];
+            partLines.push("Block " + level + ": " + block.score + " / " + block.total);
+        });
+        document.getElementById("partsLine").innerHTML = partLines.join("<br>");
+
+        document.getElementById("step-exam").classList.remove("active");
+        document.getElementById("step-exam").style.display = "none";
+        document.getElementById("step-done").classList.add("active");
+        document.getElementById("step-done").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
